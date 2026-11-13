@@ -676,6 +676,33 @@ $('checkBtn').addEventListener('click', async () => {
   }
 });
 
+function drawIdenticon(g, x, y, w, h, seed) {
+  // 以编号为种子的对称方块图案：每个编号对应一个独一无二的图形
+  const n = 7;
+  const cell = Math.min(w, h) / n;
+  let hs = 0;
+  for (let i = 0; i < seed.length; i++) hs = (hs * 31 + seed.charCodeAt(i)) >>> 0;
+  const rnd = () => {
+    hs = (hs * 1664525 + 1013904223) >>> 0;
+    return hs / 4294967296;
+  };
+  g.save();
+  g.translate(x, y);
+  for (let r = 0; r < n; r++) {
+    for (let c = 0; c < Math.ceil(n / 2); c++) {
+      if (rnd() > 0.5) {
+        const a = 0.35 + rnd() * 0.5;
+        g.fillStyle = 'rgba(224,184,74,' + a.toFixed(2) + ')';
+        g.fillRect(c * cell, r * cell, cell - 1.5, cell - 1.5);
+        if (c !== n - 1 - c) {
+          g.fillRect((n - 1 - c) * cell, r * cell, cell - 1.5, cell - 1.5);
+        }
+      }
+    }
+  }
+  g.restore();
+}
+
 function drawCard(d) {
   const c = $('card');
   const g = c.getContext('2d');
@@ -707,10 +734,20 @@ function drawCard(d) {
   const sexMap = { '01': '男（01）', '02': '女（02）', '03': '它（03）' };
   const sex = d && d.gender ? (sexMap[d.gender] || d.gender) : '——';
 
-  g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(60, 180, 210, 270);
+  // 照片位 → 以号代像：用编号生成独一无二的方块图案
+  g.fillStyle = 'rgba(255,255,255,.03)'; g.fillRect(60, 180, 210, 270);
   g.strokeStyle = 'rgba(224,184,74,.22)'; g.strokeRect(60, 180, 210, 270);
-  g.fillStyle = 'rgba(143,163,184,.45)'; g.font = '14px "Microsoft YaHei", sans-serif';
-  g.textAlign = 'center'; g.fillText('照片位', 165, 322); g.textAlign = 'left';
+  if (d && d.code) {
+    drawIdenticon(g, 76, 196, 178, 178, d.code);
+    g.fillStyle = 'rgba(143,163,184,.55)'; g.font = '12px Consolas, monospace';
+    g.textAlign = 'center';
+    g.fillText(d.code.slice(-8), 165, 400);
+    g.fillText('以号代像', 165, 424);
+    g.textAlign = 'left';
+  } else {
+    g.fillStyle = 'rgba(143,163,184,.45)'; g.font = '14px "Microsoft YaHei", sans-serif';
+    g.textAlign = 'center'; g.fillText('以号代像', 165, 322); g.textAlign = 'left';
+  }
 
   const fields = [['姓　　名', name], ['籍　　贯', prov + ' · ' + city], ['出生日期', birth], ['性别标记', sex]];
   let y = 210;
