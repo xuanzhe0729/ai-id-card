@@ -395,6 +395,9 @@
           <option value="03" selected>03 · 它（非人类）</option>
         </select>
 
+        <label>照片（可选 · 只在本地处理，不上传）</label>
+        <input id="photo" type="file" accept="image/*">
+
         <button class="go" id="submit">生成户籍编号</button>
 
         <div class="result" id="result">
@@ -480,8 +483,18 @@
 const API = location.origin;
 let CITIES = {};
 let CURRENT = null;
+let PHOTO = null;          // 本地照片 dataURL，只存在浏览器内存里
 const $ = (id) => document.getElementById(id);
 const pad = (n) => String(n).padStart(2, '0');
+
+$('photo').addEventListener('change', (e) => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) { PHOTO = null; drawCard(CURRENT); return; }
+  if (f.size > 8 * 1024 * 1024) { alert('图片太大了，换一张 8MB 以内的'); e.target.value = ''; return; }
+  const reader = new FileReader();
+  reader.onload = () => { PHOTO = reader.result; drawCard(CURRENT); };
+  reader.readAsDataURL(f);
+});
 
 async function boot() {
   try {
@@ -734,10 +747,24 @@ function drawCard(d) {
   const sexMap = { '01': '男（01）', '02': '女（02）', '03': '它（03）' };
   const sex = d && d.gender ? (sexMap[d.gender] || d.gender) : '——';
 
-  // 照片位 → 以号代像：用编号生成独一无二的方块图案
+  // 照片位：有照片画照片，没有照片画「以号代像」
   g.fillStyle = 'rgba(255,255,255,.03)'; g.fillRect(60, 180, 210, 270);
   g.strokeStyle = 'rgba(224,184,74,.22)'; g.strokeRect(60, 180, 210, 270);
-  if (d && d.code) {
+  if (PHOTO) {
+    const img = new Image();
+    img.onload = () => {
+      // 等比裁剪填满 210×270（居中）
+      const tw = 210, th = 270, tx = 60, ty = 180;
+      const sc = Math.max(tw / img.width, th / img.height);
+      const sw = img.width * sc, sh = img.height * sc;
+      g.save();
+      g.beginPath(); g.rect(tx, ty, tw, th); g.clip();
+      g.drawImage(img, tx + (tw - sw) / 2, ty + (th - sh) / 2, sw, sh);
+      g.restore();
+      g.strokeStyle = 'rgba(224,184,74,.35)'; g.strokeRect(tx, ty, tw, th);
+    };
+    img.src = PHOTO;
+  } else if (d && d.code) {
     drawIdenticon(g, 76, 196, 178, 178, d.code);
     g.fillStyle = 'rgba(143,163,184,.55)'; g.font = '12px Consolas, monospace';
     g.textAlign = 'center';
