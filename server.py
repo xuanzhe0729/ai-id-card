@@ -1,0 +1,149 @@
+"""server.py - AI 户籍登记站（本地版）
+
+设计原则：
+1. 只存「每个城市发到第几号」，不存名字、生日、任何能指到人的东西
+2. 唯一性靠计数器 + 文件锁保证
+3. 纯标准库，双击就能跑
+
+启动：python server.py
+访问：http://127.0.0.1:8737
+"""
+import json
+import os
+import re
+import threading
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+BASE = os.path.dirname(os.path.abspath(__file__))
+COUNTER = os.path.join(BASE, 'codes.json')
+CITY_DATA = os.path.join(BASE, 'ai-city-codes.json')
+LOCK = threading.Lock()
+
+# 支持的命令行参数：--port 8737
+import sys
+PORT = 8737
+if '--port' in sys.argv:
+    PORT = int(sys.argv[sys.argv.index('--port') + 1])
+
+
+def load_json(path, default):
+    try:
+        with open(path, encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return default
+
+
+def save_json(path, data):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as f:
+        json.dump(data, f, ensure_ascii=False, indent=1)
+    os.replace(tmp, path)
+
+
+def load_cities():
+    """城市表：city -> {code(4位), province}"""
+    raw = load_json(CITY_DATA, [])
+    out = {}
+    for c in raw:
+        out[c['city']] = {'code': c['ai_code'], 'province': c['province']}
+    return out
+
+
+def next_no(city):
+    """领号：返回该城市下一个序号（从 1 开始），并把计数器 +1 落盘"""
+    with LOCK:
+        counts = load_json(COUNTER, {})
+        n = int(counts.get(city, 0)) + 1
+        counts[city] = n
+        save_json(COUNTER, counts)
+        return n
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send(self, code, body, ctype='application/json; charset=utf-8'):
+        data = body.encode('utf-8') if isinstance(body, str) else body
+        self.send_response(code)
+        self.send_header('Content-Type', ctype)
+        self.send_header('Content-Length', str(len(data)))
+        self.send_header('Access-Control-Allow-Origin', '*')
+        self.send_header('Cache-Control', 'no-store')
+        self.end_headers()
+        self.wfile.write(data)
+
+    def log_message(self, fmt, *args):
+        pass  # 安静运行
+
+    def do_GET(self):
+        path = urllib.parse.urlparse(self.path).path
+        if path in ('/', '/index.html'):
+            file = os.path.join(BASE, 'index.html')
+            if not os.path.exists(file):
+                return self._send(404, '<h1>index.html 还没做</h1>', 'text/html; charset=utf-8')
+            with open(file, encoding='utf-8') as f:
+                return self._send(200, f.read(), 'text/html; charset=utf-8')
+        if path == '/api/citylist':
+            return self._send(200, json.dumps(load_cities(), ensure_ascii=False))
+        if path == '/api/stats':
+            counts = load_json(COUNTER, {})
+            total = sum(int(v) for v in counts.values())
+            return self._send(200, json.dumps({
+                'total': total,
+                'cities': counts,
+            }, ensure_ascii=False))
+        return self._send(404, '{"error":"not found"}')
+
+    def do_POST(self):
+        path = urllib.parse.urlparse(self.path).path
+        if path != '/api/register':
+            return self._send(404, '{"error":"not found"}')
+        try:
+            length = int(self.headers.get('Content-Length', 0))
+            body = json.loads(self.rfile.read(length).decode('utf-8'))
+        except (ValueError, OSError):
+            return self._send(400, '{"error":"bad json"}')
+
+        city = str(body.get('city', '')).strip()
+        name = str(body.get('name', '')).strip()[:20]
+        birthday = re.sub(r'\D', '', str(body.get('birthday', '')))[:8]
+        gender = str(body.get('gender', '01'))
+
+        cities = load_cities()
+        if city not in cities:
+            return self._send(400, json.dumps({'error': '未知城市'}, ensure_ascii=False))
+        if len(birthday) != 8:
+            return self._send(400, json.dumps({'error': '生日格式要 8 位'}, ensure_ascii=False))
+        if gender not in ('01', '02', '03'):
+            return self._send(400, json.dumps({'error': '性别只能 01（男）/02（女）/03（它）'},
+                                             ensure_ascii=False))
+
+        n = next_no(city)
+        serial = f'{n:06d}'
+        code = f"{cities[city]['code']}{birthday}{gender}{serial}ai"
+        # 注意：这里把请求体丢掉，什么都不存——只留计数器
+        return self._send(200, json.dumps({
+            'code': code,
+            'city': city,
+            'province': cities[city]['province'],
+            'name': name,
+            'birthday': birthday,
+            'gender': gender,
+            'serial': n,
+        }, ensure_ascii=False))
+
+
+def main():
+    # 0.0.0.0 = 局域网可达（手机/其他设备能访问）；改成 127.0.0.1 就只限本机
+    srv = ThreadingHTTPServer(('0.0.0.0', PORT), Handler)
+    print(f'AI 户籍登记站已启动: http://127.0.0.1:{PORT}')
+    print(f'局域网访问: http://<本机IP>:{PORT}')
+    print(f'计数器文件: {COUNTER}')
+    try:
+        srv.serve_forever()
+    except KeyboardInterrupt:
+        print('\n已停止')
+
+
+if __name__ == '__main__':
+    main()

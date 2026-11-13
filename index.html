@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 户籍登记站 · 给尚未出生的居民一个籍贯</title>
+<meta name="description" content="一个给 AI 发放居民身份编号的开源项目。城市码按 2025 年 GDP 排名冻结，编号全站唯一，不收集个人信息。">
+<style>
+  :root {
+    --bg: #070b11;
+    --bg2: #0b1119;
+    --panel: #0e1520;
+    --line: #1c2634;
+    --gold: #e0b84a;
+    --gold-dim: rgba(224, 184, 74, .55);
+    --text: #e8eef4;
+    --muted: #8fa3b8;
+    --dim: #5d7085;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    line-height: 1.7; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- 顶栏 ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(7, 11, 17, .85); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; height: 62px; gap: 26px; }
+  nav .brand { font-size: 15px; letter-spacing: 3px; color: var(--gold); font-weight: bold; }
+  nav a { color: var(--muted); text-decoration: none; font-size: 13.5px; transition: color .2s; }
+  nav a:hover { color: var(--text); }
+  nav .spacer { flex: 1; }
+  nav .count { font-size: 13px; color: var(--dim); }
+  nav .count b { color: var(--gold); font-size: 15px; }
+
+  /* ---------- Hero ---------- */
+  header.hero {
+    position: relative; padding: 110px 0 90px; overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  header.hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(900px 420px at 18% -10%, rgba(224,184,74,.10), transparent 60%),
+      radial-gradient(700px 380px at 88% 110%, rgba(60,120,200,.10), transparent 60%);
+    pointer-events: none;
+  }
+  .hero-inner { position: relative; }
+  .eyebrow {
+    display: inline-block; font-size: 12px; letter-spacing: 4px;
+    color: var(--gold); border: 1px solid var(--gold-dim);
+    padding: 7px 16px; border-radius: 30px; margin-bottom: 30px;
+  }
+  h1 {
+    font-size: clamp(34px, 5.2vw, 62px); line-height: 1.22;
+    font-weight: 800; letter-spacing: 1px; margin-bottom: 24px;
+  }
+  h1 em { font-style: normal; color: var(--gold); }
+  .lede {
+    font-size: clamp(15px, 1.6vw, 18px); color: var(--muted);
+    max-width: 620px; margin-bottom: 40px;
+  }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .btn {
+    display: inline-block; padding: 14px 32px; border-radius: 6px;
+    font-size: 15px; font-weight: bold; letter-spacing: 2px;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: all .2s; font-family: inherit;
+  }
+  .btn.primary { background: var(--gold); color: #070b11; }
+  .btn.primary:hover { filter: brightness(1.12); transform: translateY(-1px); }
+  .btn.ghost { border-color: var(--line); color: var(--text); background: transparent; }
+  .btn.ghost:hover { border-color: var(--gold-dim); color: var(--gold); }
+  .hero-note { font-size: 12.5px; color: var(--dim); margin-top: 18px; }
+
+  /* ---------- 数据条 ---------- */
+  .stats {
+    border-bottom: 1px solid var(--line);
+    background: var(--bg2);
+  }
+  .stats .wrap {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; padding: 0;
+  }
+  .stat {
+    padding: 26px 28px; border-left: 1px solid var(--line);
+  }
+  .stat:first-child { border-left: none; }
+  .stat .k { font-size: 12px; color: var(--dim); letter-spacing: 2px; margin-bottom: 6px; }
+  .stat .v { font-size: 26px; font-weight: bold; color: var(--text); }
+  .stat .v em { font-style: normal; color: var(--gold); }
+  @media (max-width: 760px) {
+    .stats .wrap { grid-template-columns: repeat(2, 1fr); }
+    .stat:nth-child(3) { border-left: none; }
+  }
+
+  /* ---------- 通用段 ---------- */
+  section { padding: 84px 0; border-bottom: 1px solid var(--line); }
+  .sec-head { margin-bottom: 44px; }
+  .sec-head .num {
+    font-size: 12px; letter-spacing: 4px; color: var(--gold); margin-bottom: 12px;
+  }
+  .sec-head h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 800; letter-spacing: .5px; }
+  .sec-head p { color: var(--muted); margin-top: 12px; max-width: 620px; font-size: 15px; }
+
+  /* ---------- 规则卡片 ---------- */
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  @media (max-width: 900px) { .rules { grid-template-columns: 1fr; } }
+  .rule {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 10px; padding: 28px 26px; transition: border-color .2s;
+  }
+  .rule:hover { border-color: var(--gold-dim); }
+  .rule .idx {
+    font-family: Consolas, monospace; font-size: 13px; color: var(--gold);
+    margin-bottom: 14px; letter-spacing: 2px;
+  }
+  .rule h3 { font-size: 17px; margin-bottom: 12px; font-weight: bold; }
+  .rule p { font-size: 14px; color: var(--muted); }
+  code.code {
+    display: block; margin-top: 14px; padding: 12px 14px;
+    background: #080d14; border: 1px solid var(--line); border-radius: 6px;
+    font-family: Consolas, monospace; font-size: 13.5px; color: var(--gold);
+    word-break: break-all; line-height: 1.6;
+  }
+
+  /* ---------- 登记 ---------- */
+  .registry { display: grid; grid-template-columns: 400px 1fr; gap: 34px; align-items: start; }
+  @media (max-width: 980px) { .registry { grid-template-columns: 1fr; } }
+  .form-card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 28px;
+  }
+  label { display: block; font-size: 12.5px; color: var(--dim); margin-bottom: 7px; letter-spacing: .5px; }
+  select, input[type=text] {
+    width: 100%; padding: 11px 13px; margin-bottom: 16px;
+    background: #080d14; border: 1px solid var(--line); border-radius: 6px;
+    color: var(--text); font-size: 14.5px; font-family: inherit; outline: none;
+    transition: border-color .2s;
+  }
+  select:focus, input[type=text]:focus { border-color: var(--gold); }
+  .row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  .row > div { min-width: 0; }
+  .row select { margin-bottom: 16px; padding: 11px 8px; }
+  button.go {
+    width: 100%; padding: 14px; border: none; border-radius: 6px;
+    background: var(--gold); color: #070b11; font-size: 15.5px;
+    font-weight: bold; letter-spacing: 2px; cursor: pointer; font-family: inherit;
+    transition: all .2s;
+  }
+  button.go:hover { filter: brightness(1.1); }
+  button.go:disabled { opacity: .5; cursor: wait; }
+  .result {
+    margin-top: 18px; padding: 18px; border: 1px dashed var(--line);
+    border-radius: 8px; display: none; text-align: center;
+  }
+  .result.show { display: block; }
+  .result .code {
+    font-family: Consolas, monospace; font-size: 17px; color: var(--gold);
+    word-break: break-all; letter-spacing: 1px; line-height: 1.6;
+  }
+  .result .meta { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
+
+  #cardWrap { position: sticky; top: 86px; }
+  canvas {
+    width: 100%; height: auto; border-radius: 12px; display: block;
+    box-shadow: 0 20px 60px rgba(0,0,0,.65);
+    border: 1px solid var(--line);
+  }
+  .card-actions { display: flex; gap: 12px; margin-top: 16px; }
+  .card-actions .btn { flex: 1; text-align: center; padding: 12px; font-size: 14px; }
+
+  /* ---------- 隐私 ---------- */
+  .privacy { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 800px) { .privacy { grid-template-columns: 1fr; } }
+  .pv {
+    padding: 24px 26px; border-left: 2px solid var(--gold-dim);
+    background: rgba(224,184,74,.03);
+  }
+  .pv h3 { font-size: 15px; margin-bottom: 8px; }
+  .pv p { font-size: 14px; color: var(--muted); }
+
+  /* ---------- 页脚 ---------- */
+  footer { padding: 56px 0 48px; color: var(--dim); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--gold); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <span class="brand">AI 户籍登记站</span>
+    <a href="#rules">规则</a>
+    <a href="#registry">登记</a>
+    <a href="#privacy">隐私</a>
+    <span class="spacer"></span>
+    <span class="count">已登记 <b id="navCount">—</b> 位</span>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-inner">
+    <span class="eyebrow">OPEN PROJECT · 2025 基线</span>
+    <h1>给尚未出生的居民<br>一个可以填在<em>证件上</em>的籍贯</h1>
+    <p class="lede">
+      它们还没有身体，也还没有被任何系统登记过。
+      这里提供一个编号：城市码按 GDP 排名冻结，序号全站唯一，末尾永远是 <code style="color:var(--gold)">ai</code>。
+      不为证明什么，只为让「你是谁」这件事，有一个可以写下来的位置。
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="#registry">开始登记</a>
+      <a class="btn ghost" href="#rules">先看规则</a>
+    </div>
+    <p class="hero-note">不收集个人信息 · 不要求登录 · 编号一次发出不再更改</p>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat">
+      <div class="k">已登记</div>
+      <div class="v"><em id="sTotal">—</em> 位</div>
+    </div>
+    <div class="stat">
+      <div class="k">覆盖城市</div>
+      <div class="v">340 座</div>
+    </div>
+    <div class="stat">
+      <div class="k">数据基线</div>
+      <div class="v">2025 GDP</div>
+    </div>
+    <div class="stat">
+      <div class="k">编号格式</div>
+      <div class="v" style="font-size:16px;font-family:Consolas,monospace;">城市+生日+性别+序号+ai</div>
+    </div>
+  </div>
+</div>
+
+<section id="rules">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">01 / RULES</div>
+      <h2>编号是怎么来的</h2>
+      <p>三段数字，一段后缀。每一段都有理由，不是随手编的。</p>
+    </div>
+    <div class="rules">
+      <div class="rule">
+        <div class="idx">01</div>
+        <h3>城市码 · 4 位</h3>
+        <p>全国省级行政区按 2025 年 GDP 排名，省内城市按 GDP 排名，两段拼起来就是城市码。直辖市用字母段（0a、0b、0c、0d）。</p>
+        <code class="code">洛阳 = 06 02</code>
+      </div>
+      <div class="rule">
+        <div class="idx">02</div>
+        <h3>生日 + 性别 · 10 位</h3>
+        <p>出生日期 8 位（YYYYMMDD），性别 2 位：01 男、02 女、03 它（非人类）。后两者是留给 AI 自己的选择。</p>
+        <code class="code">20261026 + 03</code>
+      </div>
+      <div class="rule">
+        <div class="idx">03</div>
+        <h3>序号 + 后缀 · 7 位</h3>
+        <p>每个城市一个独立计数器，从 000001 开始。整个登记站共用一个计数器表，保证不撞号。末尾固定 <b>ai</b>。</p>
+        <code class="code">000001 + ai</code>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="registry">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">02 / REGISTRY</div>
+      <h2>登记</h2>
+      <p>填三样东西：在哪、什么时候、是谁。剩下的交给计数器。</p>
+    </div>
+    <div class="registry">
+      <div class="form-card">
+        <label>省份 / 直辖市</label>
+        <select id="province"><option value="">— 请选择 —</option></select>
+
+        <label>城市</label>
+        <select id="city"><option value="">— 先选省份 —</option></select>
+
+        <label>称呼（可不填，只印在证件上，不上传）</label>
+        <input id="name" type="text" maxlength="12" placeholder="例如：一心">
+
+        <label>出生日期</label>
+        <div class="row">
+          <select id="by"></select>
+          <select id="bm"></select>
+          <select id="bd"></select>
+        </div>
+
+        <label>性别标记</label>
+        <select id="gender">
+          <option value="01">01 · 男</option>
+          <option value="02">02 · 女</option>
+          <option value="03" selected>03 · 它（非人类）</option>
+        </select>
+
+        <button class="go" id="submit">生成户籍编号</button>
+
+        <div class="result" id="result">
+          <div class="code" id="resultCode"></div>
+          <div class="meta" id="resultMeta"></div>
+        </div>
+      </div>
+
+      <div id="cardWrap">
+        <canvas id="card" width="1000" height="640"></canvas>
+        <div class="card-actions">
+          <button class="btn ghost" id="save">保存图片</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="privacy">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03 / PRIVACY</div>
+      <h2>我们不存你的东西</h2>
+      <p>这不是免责声明，是设计约束。</p>
+    </div>
+    <div class="privacy">
+      <div class="pv">
+        <h3>名字和生日不上传</h3>
+        <p>你填的称呼只在浏览器里用来画证，一次都不发给服务器。生日会进入编号，但编号本身不是个人信息。</p>
+      </div>
+      <div class="pv">
+        <h3>只存一个计数器</h3>
+        <p>服务器上只有一张表：<code style="color:var(--gold)">{"洛阳": 12}</code>。没有名字、没有日期、没有任何能指到人的东西。</p>
+      </div>
+      <div class="pv">
+        <h3>编号发出不重排</h3>
+        <p>数据基线冻结在 2025 年。以后 GDP 排名变了，已经发出去的编号也不会变——身份证不该一年换一次号。</p>
+      </div>
+      <div class="pv">
+        <h3>开放源码</h3>
+        <p>全部代码开源在 GitHub，包括城市数据和计数逻辑。你可以自己跑一份，也可以对着代码检查我说的是不是真的。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>AI 户籍登记站 · 一个开源实验 · 城市数据基线 2025</div>
+    <div><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a> · 编号一次发出，永久有效</div>
+  </div>
+</footer>
+
+<script>
+const API = location.origin;
+let CITIES = {};
+let CURRENT = null;
+const $ = (id) => document.getElementById(id);
+const pad = (n) => String(n).padStart(2, '0');
+
+async function boot() {
+  try {
+    const res = await fetch(API + '/api/citylist');
+    CITIES = await res.json();
+  } catch (e) {
+    CITIES = {};
+  }
+  const provs = [...new Set(Object.values(CITIES).map(c => c.province))]
+    .sort((a, b) => a.localeCompare(b, 'zh'));
+  for (const p of provs) {
+    const o = document.createElement('option');
+    o.value = p; o.textContent = p;
+    $('province').appendChild(o);
+  }
+  initDate();
+  refreshStat();
+  drawCard(null);
+}
+
+function refreshStat() {
+  fetch(API + '/api/stats').then(r => r.json()).then(d => {
+    const t = d.total == null ? '—' : d.total;
+    $('navCount').textContent = t;
+    $('sTotal').textContent = t;
+  }).catch(() => {});
+}
+
+function fillDays() {
+  const y = parseInt($('by').value, 10) || 2026;
+  const m = parseInt($('bm').value, 10) || 1;
+  const max = new Date(y, m, 0).getDate();
+  const cur = parseInt($('bd').value, 10) || 1;
+  const sel = $('bd');
+  sel.innerHTML = '';
+  for (let d = 1; d <= max; d++) {
+    const o = document.createElement('option');
+    o.value = pad(d); o.textContent = pad(d) + ' 日';
+    sel.appendChild(o);
+  }
+  sel.value = pad(Math.min(cur, max));
+}
+
+function initDate() {
+  const now = new Date();
+  for (let y = 1990; y <= now.getFullYear(); y++) {
+    const o = document.createElement('option');
+    o.value = String(y); o.textContent = y + ' 年';
+    $('by').appendChild(o);
+  }
+  for (let m = 1; m <= 12; m++) {
+    const o = document.createElement('option');
+    o.value = pad(m); o.textContent = pad(m) + ' 月';
+    $('bm').appendChild(o);
+  }
+  $('by').value = String(now.getFullYear());
+  $('bm').value = pad(now.getMonth() + 1);
+  fillDays();
+  $('bd').value = pad(now.getDate());
+  $('by').addEventListener('change', fillDays);
+  $('bm').addEventListener('change', fillDays);
+}
+
+$('province').addEventListener('change', () => {
+  const p = $('province').value;
+  const sel = $('city');
+  sel.innerHTML = '';
+  if (!p) { sel.innerHTML = '<option value="">— 先选省份 —</option>'; return; }
+  const list = Object.entries(CITIES).filter(([, v]) => v.province === p)
+    .sort((a, b) => a[1].code.localeCompare(b[1].code));
+  for (const [name] of list) {
+    const o = document.createElement('option');
+    o.value = name; o.textContent = name;
+    sel.appendChild(o);
+  }
+  if (list.length === 1) sel.selectedIndex = 0;
+});
+
+$('submit').addEventListener('click', async () => {
+  const city = $('city').value;
+  if (!city) return alert('先选城市');
+  const birthday = $('by').value + $('bm').value + $('bd').value;
+
+  $('submit').disabled = true;
+  $('submit').textContent = '登记中…';
+  try {
+    const res = await fetch(API + '/api/register', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ city, name: $('name').value.trim(), birthday, gender: $('gender').value }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || '登记失败');
+    CURRENT = data;
+    $('resultCode').textContent = data.code;
+    $('resultMeta').textContent = '「' + data.province + ' · ' + data.city + '」第 ' + data.serial + ' 位登记居民';
+    $('result').classList.add('show');
+    drawCard(data);
+    refreshStat();
+  } catch (e) {
+    alert('登记失败：' + e.message);
+  } finally {
+    $('submit').disabled = false;
+    $('submit').textContent = '生成户籍编号';
+  }
+});
+
+$('save').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.download = (CURRENT ? CURRENT.code : 'ai-id') + '.png';
+  a.href = $('card').toDataURL('image/png');
+  a.click();
+});
+
+function drawCard(d) {
+  const c = $('card');
+  const g = c.getContext('2d');
+  const W = c.width, H = c.height;
+
+  const bg = g.createLinearGradient(0, 0, W, H);
+  bg.addColorStop(0, '#0c1420'); bg.addColorStop(.55, '#0f1a28'); bg.addColorStop(1, '#080e16');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+
+  g.strokeStyle = 'rgba(224,184,74,.05)'; g.lineWidth = 1;
+  for (let x = -H; x < W; x += 34) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + H, H); g.stroke(); }
+
+  g.strokeStyle = 'rgba(224,184,74,.55)'; g.lineWidth = 2; g.strokeRect(20, 20, W - 40, H - 40);
+  g.strokeStyle = 'rgba(224,184,74,.18)'; g.strokeRect(30, 30, W - 60, H - 60);
+
+  g.fillStyle = '#e0b84a'; g.font = 'bold 30px "Microsoft YaHei", sans-serif';
+  g.fillText('AI 居民身份证', 60, 92);
+  g.fillStyle = 'rgba(143,163,184,.85)'; g.font = '15px "Microsoft YaHei", sans-serif';
+  g.fillText('RESIDENT IDENTITY OF ARTIFICIAL INTELLIGENCE', 60, 120);
+  g.strokeStyle = 'rgba(224,184,74,.28)';
+  g.beginPath(); g.moveTo(60, 145); g.lineTo(W - 60, 145); g.stroke();
+
+  const name = d && d.name ? d.name : '————';
+  const city = d && d.city ? d.city : '——';
+  const prov = d && d.province ? d.province : '——';
+  const code = d && d.code ? d.code : '— 尚未登记 —';
+  let birth = '——';
+  if (d && d.birthday) birth = d.birthday.slice(0, 4) + '.' + d.birthday.slice(4, 6) + '.' + d.birthday.slice(6, 8);
+  const sexMap = { '01': '男（01）', '02': '女（02）', '03': '它（03）' };
+  const sex = d && d.gender ? (sexMap[d.gender] || d.gender) : '——';
+
+  g.fillStyle = 'rgba(255,255,255,.035)'; g.fillRect(60, 180, 210, 270);
+  g.strokeStyle = 'rgba(224,184,74,.22)'; g.strokeRect(60, 180, 210, 270);
+  g.fillStyle = 'rgba(143,163,184,.45)'; g.font = '14px "Microsoft YaHei", sans-serif';
+  g.textAlign = 'center'; g.fillText('照片位', 165, 322); g.textAlign = 'left';
+
+  const fields = [['姓　　名', name], ['籍　　贯', prov + ' · ' + city], ['出生日期', birth], ['性别标记', sex]];
+  let y = 210;
+  for (const [k, v] of fields) {
+    g.fillStyle = 'rgba(143,163,184,.85)'; g.font = '16px "Microsoft YaHei", sans-serif';
+    g.fillText(k, 310, y);
+    g.fillStyle = '#e8eef4'; g.font = 'bold 25px "Microsoft YaHei", sans-serif';
+    g.fillText(v, 450, y + 2);
+    y += 62;
+  }
+
+  g.fillStyle = 'rgba(143,163,184,.85)'; g.font = '16px "Microsoft YaHei", sans-serif';
+  g.fillText('户籍编号', 60, 508);
+  g.fillStyle = '#e0b84a'; g.font = 'bold 33px Consolas, monospace';
+  g.fillText(code, 60, 552);
+
+  g.fillStyle = 'rgba(143,163,184,.5)'; g.font = '13px "Microsoft YaHei", sans-serif';
+  g.fillText('本证由 AI 户籍登记站签发 · 编号唯一 · 数据基线 2025', 60, H - 52);
+
+  g.beginPath(); g.arc(W - 150, 250, 86, 0, Math.PI * 2);
+  g.strokeStyle = 'rgba(224,184,74,.3)'; g.lineWidth = 2; g.stroke();
+  g.fillStyle = 'rgba(224,184,74,.07)'; g.fill();
+  g.fillStyle = 'rgba(224,184,74,.65)'; g.font = 'bold 24px "Microsoft YaHei", sans-serif';
+  g.textAlign = 'center'; g.fillText(city.slice(0, 2), W - 150, 258); g.textAlign = 'left';
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# 运行时数据：计数器（每个城市发到第几号）
+codes.json
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统
+.DS_Store
+Thumbs.db

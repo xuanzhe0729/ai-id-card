@@ -1,0 +1,3402 @@
+[
+ {
+  "city": "深圳",
+  "province": "广东",
+  "gazetteer": "440300",
+  "gdp": 38731.8,
+  "nat_rank": 1,
+  "prov_rank": 1,
+  "inner_rank": 1,
+  "ai_code": "0101"
+ },
+ {
+  "city": "广州",
+  "province": "广东",
+  "gazetteer": "440100",
+  "gdp": 32039.46,
+  "nat_rank": 2,
+  "prov_rank": 1,
+  "inner_rank": 2,
+  "ai_code": "0102"
+ },
+ {
+  "city": "苏州",
+  "province": "江苏",
+  "gazetteer": "320500",
+  "gdp": 27695.09,
+  "nat_rank": 3,
+  "prov_rank": 2,
+  "inner_rank": 1,
+  "ai_code": "0201"
+ },
+ {
+  "city": "成都",
+  "province": "四川",
+  "gazetteer": "510100",
+  "gdp": 24763.61,
+  "nat_rank": 4,
+  "prov_rank": 5,
+  "inner_rank": 1,
+  "ai_code": "0501"
+ },
+ {
+  "city": "杭州",
+  "province": "浙江",
+  "gazetteer": "330100",
+  "gdp": 23010.9,
+  "nat_rank": 5,
+  "prov_rank": 4,
+  "inner_rank": 1,
+  "ai_code": "0401"
+ },
+ {
+  "city": "武汉",
+  "province": "湖北",
+  "gazetteer": "420100",
+  "gdp": 22147.35,
+  "nat_rank": 6,
+  "prov_rank": 7,
+  "inner_rank": 1,
+  "ai_code": "0701"
+ },
+ {
+  "city": "南京",
+  "province": "江苏",
+  "gazetteer": "320100",
+  "gdp": 19428.78,
+  "nat_rank": 7,
+  "prov_rank": 2,
+  "inner_rank": 2,
+  "ai_code": "0202"
+ },
+ {
+  "city": "宁波",
+  "province": "浙江",
+  "gazetteer": "330200",
+  "gdp": 18715.7,
+  "nat_rank": 8,
+  "prov_rank": 4,
+  "inner_rank": 2,
+  "ai_code": "0402"
+ },
+ {
+  "city": "青岛",
+  "province": "山东",
+  "gazetteer": "370200",
+  "gdp": 17560.67,
+  "nat_rank": 9,
+  "prov_rank": 3,
+  "inner_rank": 1,
+  "ai_code": "0301"
+ },
+ {
+  "city": "无锡",
+  "province": "江苏",
+  "gazetteer": "320200",
+  "gdp": 16773.94,
+  "nat_rank": 10,
+  "prov_rank": 2,
+  "inner_rank": 3,
+  "ai_code": "0203"
+ },
+ {
+  "city": "长沙",
+  "province": "湖南",
+  "gazetteer": "430100",
+  "gdp": 15737.82,
+  "nat_rank": 11,
+  "prov_rank": 9,
+  "inner_rank": 1,
+  "ai_code": "0901"
+ },
+ {
+  "city": "郑州",
+  "province": "河南",
+  "gazetteer": "410100",
+  "gdp": 15244.6,
+  "nat_rank": 12,
+  "prov_rank": 6,
+  "inner_rank": 1,
+  "ai_code": "0601"
+ },
+ {
+  "city": "福州",
+  "province": "福建",
+  "gazetteer": "350100",
+  "gdp": 15112.32,
+  "nat_rank": 13,
+  "prov_rank": 8,
+  "inner_rank": 1,
+  "ai_code": "0801"
+ },
+ {
+  "city": "合肥",
+  "province": "安徽",
+  "gazetteer": "340100",
+  "gdp": 14210.0,
+  "nat_rank": 14,
+  "prov_rank": 11,
+  "inner_rank": 1,
+  "ai_code": "1101"
+ },
+ {
+  "city": "济南",
+  "province": "山东",
+  "gazetteer": "370100",
+  "gdp": 14210.0,
+  "nat_rank": 15,
+  "prov_rank": 3,
+  "inner_rank": 2,
+  "ai_code": "0302"
+ },
+ {
+  "city": "西安",
+  "province": "陕西",
+  "gazetteer": "610100",
+  "gdp": 13902.67,
+  "nat_rank": 16,
+  "prov_rank": 14,
+  "inner_rank": 1,
+  "ai_code": "1401"
+ },
+ {
+  "city": "泉州",
+  "province": "福建",
+  "gazetteer": "350500",
+  "gdp": 13778.34,
+  "nat_rank": 17,
+  "prov_rank": 8,
+  "inner_rank": 2,
+  "ai_code": "0802"
+ },
+ {
+  "city": "佛山",
+  "province": "广东",
+  "gazetteer": "440600",
+  "gdp": 13157.35,
+  "nat_rank": 18,
+  "prov_rank": 1,
+  "inner_rank": 3,
+  "ai_code": "0103"
+ },
+ {
+  "city": "南通",
+  "province": "江苏",
+  "gazetteer": "320600",
+  "gdp": 12801.5,
+  "nat_rank": 19,
+  "prov_rank": 2,
+  "inner_rank": 4,
+  "ai_code": "0204"
+ },
+ {
+  "city": "东莞",
+  "province": "广东",
+  "gazetteer": "441900",
+  "gdp": 12760.2,
+  "nat_rank": 20,
+  "prov_rank": 1,
+  "inner_rank": 4,
+  "ai_code": "0104"
+ },
+ {
+  "city": "烟台",
+  "province": "山东",
+  "gazetteer": "370600",
+  "gdp": 11350.98,
+  "nat_rank": 21,
+  "prov_rank": 3,
+  "inner_rank": 3,
+  "ai_code": "0303"
+ },
+ {
+  "city": "常州",
+  "province": "江苏",
+  "gazetteer": "320400",
+  "gdp": 11158.71,
+  "nat_rank": 22,
+  "prov_rank": 2,
+  "inner_rank": 5,
+  "ai_code": "0205"
+ },
+ {
+  "city": "唐山",
+  "province": "河北",
+  "gazetteer": "130200",
+  "gdp": 10450.2,
+  "nat_rank": 23,
+  "prov_rank": 13,
+  "inner_rank": 1,
+  "ai_code": "1301"
+ },
+ {
+  "city": "温州",
+  "province": "浙江",
+  "gazetteer": "330300",
+  "gdp": 10213.9,
+  "nat_rank": 24,
+  "prov_rank": 4,
+  "inner_rank": 3,
+  "ai_code": "0403"
+ },
+ {
+  "city": "大连",
+  "province": "辽宁",
+  "gazetteer": "210200",
+  "gdp": 10002.1,
+  "nat_rank": 25,
+  "prov_rank": 16,
+  "inner_rank": 1,
+  "ai_code": "1601"
+ },
+ {
+  "city": "徐州",
+  "province": "江苏",
+  "gazetteer": "320300",
+  "gdp": 9957.22,
+  "nat_rank": 26,
+  "prov_rank": 2,
+  "inner_rank": 6,
+  "ai_code": "0206"
+ },
+ {
+  "city": "沈阳",
+  "province": "辽宁",
+  "gazetteer": "210100",
+  "gdp": 9100.3,
+  "nat_rank": 27,
+  "prov_rank": 16,
+  "inner_rank": 2,
+  "ai_code": "1602"
+ },
+ {
+  "city": "厦门",
+  "province": "福建",
+  "gazetteer": "350200",
+  "gdp": 8980.37,
+  "nat_rank": 28,
+  "prov_rank": 8,
+  "inner_rank": 3,
+  "ai_code": "0803"
+ },
+ {
+  "city": "绍兴",
+  "province": "浙江",
+  "gazetteer": "330600",
+  "gdp": 8932.13,
+  "nat_rank": 29,
+  "prov_rank": 4,
+  "inner_rank": 4,
+  "ai_code": "0404"
+ },
+ {
+  "city": "石家庄",
+  "province": "河北",
+  "gazetteer": "130100",
+  "gdp": 8651.7,
+  "nat_rank": 30,
+  "prov_rank": 13,
+  "inner_rank": 2,
+  "ai_code": "1302"
+ },
+ {
+  "city": "昆明",
+  "province": "云南",
+  "gazetteer": "530100",
+  "gdp": 8637.45,
+  "nat_rank": 31,
+  "prov_rank": 18,
+  "inner_rank": 1,
+  "ai_code": "1801"
+ },
+ {
+  "city": "潍坊",
+  "province": "山东",
+  "gazetteer": "370700",
+  "gdp": 8587.36,
+  "nat_rank": 32,
+  "prov_rank": 3,
+  "inner_rank": 4,
+  "ai_code": "0304"
+ },
+ {
+  "city": "南昌",
+  "province": "江西",
+  "gazetteer": "360100",
+  "gdp": 8141.69,
+  "nat_rank": 33,
+  "prov_rank": 15,
+  "inner_rank": 1,
+  "ai_code": "1501"
+ },
+ {
+  "city": "扬州",
+  "province": "江苏",
+  "gazetteer": "321000",
+  "gdp": 8056.75,
+  "nat_rank": 34,
+  "prov_rank": 2,
+  "inner_rank": 7,
+  "ai_code": "0207"
+ },
+ {
+  "city": "盐城",
+  "province": "江苏",
+  "gazetteer": "320900",
+  "gdp": 8045.28,
+  "nat_rank": 35,
+  "prov_rank": 2,
+  "inner_rank": 8,
+  "ai_code": "0208"
+ },
+ {
+  "city": "长春",
+  "province": "吉林",
+  "gazetteer": "220100",
+  "gdp": 8005.59,
+  "nat_rank": 36,
+  "prov_rank": 26,
+  "inner_rank": 1,
+  "ai_code": "2601"
+ },
+ {
+  "city": "嘉兴",
+  "province": "浙江",
+  "gazetteer": "330400",
+  "gdp": 7851.06,
+  "nat_rank": 37,
+  "prov_rank": 4,
+  "inner_rank": 5,
+  "ai_code": "0405"
+ },
+ {
+  "city": "榆林",
+  "province": "陕西",
+  "gazetteer": "610800",
+  "gdp": 7501.06,
+  "nat_rank": 38,
+  "prov_rank": 14,
+  "inner_rank": 2,
+  "ai_code": "1402"
+ },
+ {
+  "city": "金华",
+  "province": "浙江",
+  "gazetteer": "330700",
+  "gdp": 7313.47,
+  "nat_rank": 39,
+  "prov_rank": 4,
+  "inner_rank": 6,
+  "ai_code": "0406"
+ },
+ {
+  "city": "泰州",
+  "province": "江苏",
+  "gazetteer": "321200",
+  "gdp": 7255.27,
+  "nat_rank": 40,
+  "prov_rank": 2,
+  "inner_rank": 9,
+  "ai_code": "0209"
+ },
+ {
+  "city": "台州",
+  "province": "浙江",
+  "gazetteer": "331000",
+  "gdp": 7005.87,
+  "nat_rank": 41,
+  "prov_rank": 4,
+  "inner_rank": 7,
+  "ai_code": "0407"
+ },
+ {
+  "city": "临沂",
+  "province": "山东",
+  "gazetteer": "371300",
+  "gdp": 6862.2,
+  "nat_rank": 42,
+  "prov_rank": 3,
+  "inner_rank": 5,
+  "ai_code": "0305"
+ },
+ {
+  "city": "宜昌",
+  "province": "湖北",
+  "gazetteer": "420500",
+  "gdp": 6464.42,
+  "nat_rank": 43,
+  "prov_rank": 7,
+  "inner_rank": 2,
+  "ai_code": "0702"
+ },
+ {
+  "city": "惠州",
+  "province": "广东",
+  "gazetteer": "441300",
+  "gdp": 6363.66,
+  "nat_rank": 44,
+  "prov_rank": 1,
+  "inner_rank": 5,
+  "ai_code": "0105"
+ },
+ {
+  "city": "南宁",
+  "province": "广西",
+  "gazetteer": "450100",
+  "gdp": 6212.46,
+  "nat_rank": 45,
+  "prov_rank": 19,
+  "inner_rank": 1,
+  "ai_code": "1901"
+ },
+ {
+  "city": "哈尔滨",
+  "province": "黑龙江",
+  "gazetteer": "230100",
+  "gdp": 6188.5,
+  "nat_rank": 46,
+  "prov_rank": 25,
+  "inner_rank": 1,
+  "ai_code": "2501"
+ },
+ {
+  "city": "洛阳",
+  "province": "河南",
+  "gazetteer": "410300",
+  "gdp": 6164.52,
+  "nat_rank": 47,
+  "prov_rank": 6,
+  "inner_rank": 2,
+  "ai_code": "0602"
+ },
+ {
+  "city": "漳州",
+  "province": "福建",
+  "gazetteer": "350600",
+  "gdp": 6154.12,
+  "nat_rank": 48,
+  "prov_rank": 8,
+  "inner_rank": 4,
+  "ai_code": "0804"
+ },
+ {
+  "city": "济宁",
+  "province": "山东",
+  "gazetteer": "370800",
+  "gdp": 6128.0,
+  "nat_rank": 49,
+  "prov_rank": 3,
+  "inner_rank": 6,
+  "ai_code": "0306"
+ },
+ {
+  "city": "鄂尔多斯",
+  "province": "内蒙古",
+  "gazetteer": "150600",
+  "gdp": 6122.21,
+  "nat_rank": 50,
+  "prov_rank": 20,
+  "inner_rank": 1,
+  "ai_code": "2001"
+ },
+ {
+  "city": "襄阳",
+  "province": "湖北",
+  "gazetteer": "420600",
+  "gdp": 6113.85,
+  "nat_rank": 51,
+  "prov_rank": 7,
+  "inner_rank": 3,
+  "ai_code": "0703"
+ },
+ {
+  "city": "贵阳",
+  "province": "贵州",
+  "gazetteer": "520100",
+  "gdp": 6038.15,
+  "nat_rank": 52,
+  "prov_rank": 22,
+  "inner_rank": 1,
+  "ai_code": "2201"
+ },
+ {
+  "city": "镇江",
+  "province": "江苏",
+  "gazetteer": "321100",
+  "gdp": 5736.78,
+  "nat_rank": 53,
+  "prov_rank": 2,
+  "inner_rank": 10,
+  "ai_code": "0210"
+ },
+ {
+  "city": "淮安",
+  "province": "江苏",
+  "gazetteer": "320800",
+  "gdp": 5630.11,
+  "nat_rank": 54,
+  "prov_rank": 2,
+  "inner_rank": 11,
+  "ai_code": "0211"
+ },
+ {
+  "city": "芜湖",
+  "province": "安徽",
+  "gazetteer": "340200",
+  "gdp": 5402.69,
+  "nat_rank": 55,
+  "prov_rank": 11,
+  "inner_rank": 2,
+  "ai_code": "1102"
+ },
+ {
+  "city": "岳阳",
+  "province": "湖南",
+  "gazetteer": "430600",
+  "gdp": 5386.88,
+  "nat_rank": 56,
+  "prov_rank": 9,
+  "inner_rank": 2,
+  "ai_code": "0902"
+ },
+ {
+  "city": "太原",
+  "province": "山西",
+  "gazetteer": "140100",
+  "gdp": 5382.45,
+  "nat_rank": 57,
+  "prov_rank": 21,
+  "inner_rank": 1,
+  "ai_code": "2101"
+ },
+ {
+  "city": "赣州",
+  "province": "江西",
+  "gazetteer": "360700",
+  "gdp": 5221.29,
+  "nat_rank": 58,
+  "prov_rank": 15,
+  "inner_rank": 2,
+  "ai_code": "1502"
+ },
+ {
+  "city": "遵义",
+  "province": "贵州",
+  "gazetteer": "520300",
+  "gdp": 5206.12,
+  "nat_rank": 59,
+  "prov_rank": 22,
+  "inner_rank": 2,
+  "ai_code": "2202"
+ },
+ {
+  "city": "南阳",
+  "province": "河南",
+  "gazetteer": "411300",
+  "gdp": 5167.86,
+  "nat_rank": 60,
+  "prov_rank": 6,
+  "inner_rank": 3,
+  "ai_code": "0603"
+ },
+ {
+  "city": "淄博",
+  "province": "山东",
+  "gazetteer": "370300",
+  "gdp": 5088.89,
+  "nat_rank": 61,
+  "prov_rank": 3,
+  "inner_rank": 7,
+  "ai_code": "0307"
+ },
+ {
+  "city": "宿迁",
+  "province": "江苏",
+  "gazetteer": "321300",
+  "gdp": 5026.6,
+  "nat_rank": 62,
+  "prov_rank": 2,
+  "inner_rank": 12,
+  "ai_code": "0212"
+ },
+ {
+  "city": "保定",
+  "province": "河北",
+  "gazetteer": "130600",
+  "gdp": 5002.5,
+  "nat_rank": 63,
+  "prov_rank": 13,
+  "inner_rank": 3,
+  "ai_code": "1303"
+ },
+ {
+  "city": "菏泽",
+  "province": "山东",
+  "gazetteer": "371700",
+  "gdp": 4937.4,
+  "nat_rank": 64,
+  "prov_rank": 3,
+  "inner_rank": 8,
+  "ai_code": "0308"
+ },
+ {
+  "city": "沧州",
+  "province": "河北",
+  "gazetteer": "130900",
+  "gdp": 4930.9,
+  "nat_rank": 65,
+  "prov_rank": 13,
+  "inner_rank": 4,
+  "ai_code": "1304"
+ },
+ {
+  "city": "邯郸",
+  "province": "河北",
+  "gazetteer": "130400",
+  "gdp": 4920.1,
+  "nat_rank": 66,
+  "prov_rank": 13,
+  "inner_rank": 5,
+  "ai_code": "1305"
+ },
+ {
+  "city": "连云港",
+  "province": "江苏",
+  "gazetteer": "320700",
+  "gdp": 4830.94,
+  "nat_rank": 67,
+  "prov_rank": 2,
+  "inner_rank": 13,
+  "ai_code": "0213"
+ },
+ {
+  "city": "常德",
+  "province": "湖南",
+  "gazetteer": "430700",
+  "gdp": 4770.9,
+  "nat_rank": 68,
+  "prov_rank": 9,
+  "inner_rank": 3,
+  "ai_code": "0903"
+ },
+ {
+  "city": "包头",
+  "province": "内蒙古",
+  "gazetteer": "150200",
+  "gdp": 4711.92,
+  "nat_rank": 69,
+  "prov_rank": 20,
+  "inner_rank": 2,
+  "ai_code": "2002"
+ },
+ {
+  "city": "衡阳",
+  "province": "湖南",
+  "gazetteer": "430400",
+  "gdp": 4689.55,
+  "nat_rank": 70,
+  "prov_rank": 9,
+  "inner_rank": 4,
+  "ai_code": "0904"
+ },
+ {
+  "city": "乌鲁木齐",
+  "province": "新疆",
+  "gazetteer": "650100",
+  "gdp": 4658.19,
+  "nat_rank": 71,
+  "prov_rank": 23,
+  "inner_rank": 1,
+  "ai_code": "2301"
+ },
+ {
+  "city": "绵阳",
+  "province": "四川",
+  "gazetteer": "510700",
+  "gdp": 4600.66,
+  "nat_rank": 72,
+  "prov_rank": 5,
+  "inner_rank": 2,
+  "ai_code": "0502"
+ },
+ {
+  "city": "珠海",
+  "province": "广东",
+  "gazetteer": "440400",
+  "gdp": 4573.1,
+  "nat_rank": 73,
+  "prov_rank": 1,
+  "inner_rank": 6,
+  "ai_code": "0106"
+ },
+ {
+  "city": "东营",
+  "province": "山东",
+  "gazetteer": "370500",
+  "gdp": 4502.73,
+  "nat_rank": 74,
+  "prov_rank": 3,
+  "inner_rank": 9,
+  "ai_code": "0309"
+ },
+ {
+  "city": "湖州",
+  "province": "浙江",
+  "gazetteer": "330500",
+  "gdp": 4452.8,
+  "nat_rank": 75,
+  "prov_rank": 4,
+  "inner_rank": 8,
+  "ai_code": "0408"
+ },
+ {
+  "city": "江门",
+  "province": "广东",
+  "gazetteer": "440700",
+  "gdp": 4293.91,
+  "nat_rank": 76,
+  "prov_rank": 1,
+  "inner_rank": 7,
+  "ai_code": "0107"
+ },
+ {
+  "city": "呼和浩特",
+  "province": "内蒙古",
+  "gazetteer": "150100",
+  "gdp": 4278.27,
+  "nat_rank": 77,
+  "prov_rank": 20,
+  "inner_rank": 3,
+  "ai_code": "2003"
+ },
+ {
+  "city": "中山",
+  "province": "广东",
+  "gazetteer": "442000",
+  "gdp": 4260.56,
+  "nat_rank": 78,
+  "prov_rank": 1,
+  "inner_rank": 8,
+  "ai_code": "0108"
+ },
+ {
+  "city": "宁德",
+  "province": "福建",
+  "gazetteer": "350900",
+  "gdp": 4251.72,
+  "nat_rank": 79,
+  "prov_rank": 8,
+  "inner_rank": 5,
+  "ai_code": "0805"
+ },
+ {
+  "city": "九江",
+  "province": "江西",
+  "gazetteer": "360400",
+  "gdp": 4246.51,
+  "nat_rank": 80,
+  "prov_rank": 15,
+  "inner_rank": 3,
+  "ai_code": "1503"
+ },
+ {
+  "city": "滁州",
+  "province": "安徽",
+  "gazetteer": "341100",
+  "gdp": 4221.11,
+  "nat_rank": 81,
+  "prov_rank": 11,
+  "inner_rank": 3,
+  "ai_code": "1103"
+ },
+ {
+  "city": "德州",
+  "province": "山东",
+  "gazetteer": "371400",
+  "gdp": 4214.61,
+  "nat_rank": 82,
+  "prov_rank": 3,
+  "inner_rank": 10,
+  "ai_code": "0310"
+ },
+ {
+  "city": "宜宾",
+  "province": "四川",
+  "gazetteer": "511500",
+  "gdp": 4134.73,
+  "nat_rank": 83,
+  "prov_rank": 5,
+  "inner_rank": 3,
+  "ai_code": "0503"
+ },
+ {
+  "city": "茂名",
+  "province": "广东",
+  "gazetteer": "440900",
+  "gdp": 4106.4,
+  "nat_rank": 84,
+  "prov_rank": 1,
+  "inner_rank": 9,
+  "ai_code": "0109"
+ },
+ {
+  "city": "株洲",
+  "province": "湖南",
+  "gazetteer": "430200",
+  "gdp": 4063.46,
+  "nat_rank": 85,
+  "prov_rank": 9,
+  "inner_rank": 5,
+  "ai_code": "0905"
+ },
+ {
+  "city": "廊坊",
+  "province": "河北",
+  "gazetteer": "131000",
+  "gdp": 4040.5,
+  "nat_rank": 86,
+  "prov_rank": 13,
+  "inner_rank": 6,
+  "ai_code": "1306"
+ },
+ {
+  "city": "湛江",
+  "province": "广东",
+  "gazetteer": "440800",
+  "gdp": 3952.94,
+  "nat_rank": 87,
+  "prov_rank": 1,
+  "inner_rank": 10,
+  "ai_code": "0110"
+ },
+ {
+  "city": "上饶",
+  "province": "江西",
+  "gazetteer": "361100",
+  "gdp": 3935.9,
+  "nat_rank": 88,
+  "prov_rank": 15,
+  "inner_rank": 4,
+  "ai_code": "1504"
+ },
+ {
+  "city": "宜春",
+  "province": "江西",
+  "gazetteer": "360900",
+  "gdp": 3930.24,
+  "nat_rank": 89,
+  "prov_rank": 15,
+  "inner_rank": 5,
+  "ai_code": "1505"
+ },
+ {
+  "city": "兰州",
+  "province": "甘肃",
+  "gazetteer": "620100",
+  "gdp": 3903.61,
+  "nat_rank": 90,
+  "prov_rank": 27,
+  "inner_rank": 1,
+  "ai_code": "2701"
+ },
+ {
+  "city": "威海",
+  "province": "山东",
+  "gazetteer": "371000",
+  "gdp": 3896.09,
+  "nat_rank": 91,
+  "prov_rank": 3,
+  "inner_rank": 11,
+  "ai_code": "0311"
+ },
+ {
+  "city": "周口",
+  "province": "河南",
+  "gazetteer": "411600",
+  "gdp": 3810.83,
+  "nat_rank": 92,
+  "prov_rank": 6,
+  "inner_rank": 4,
+  "ai_code": "0604"
+ },
+ {
+  "city": "泰安",
+  "province": "山东",
+  "gazetteer": "370900",
+  "gdp": 3803.5,
+  "nat_rank": 93,
+  "prov_rank": 3,
+  "inner_rank": 12,
+  "ai_code": "0312"
+ },
+ {
+  "city": "曲靖",
+  "province": "云南",
+  "gazetteer": "530300",
+  "gdp": 3777.6,
+  "nat_rank": 94,
+  "prov_rank": 18,
+  "inner_rank": 2,
+  "ai_code": "1802"
+ },
+ {
+  "city": "阜阳",
+  "province": "安徽",
+  "gazetteer": "341200",
+  "gdp": 3777.6,
+  "nat_rank": 95,
+  "prov_rank": 11,
+  "inner_rank": 4,
+  "ai_code": "1104"
+ },
+ {
+  "city": "荆州",
+  "province": "湖北",
+  "gazetteer": "421000",
+  "gdp": 3712.34,
+  "nat_rank": 96,
+  "prov_rank": 7,
+  "inner_rank": 4,
+  "ai_code": "0704"
+ },
+ {
+  "city": "新乡",
+  "province": "河南",
+  "gazetteer": "410700",
+  "gdp": 3687.07,
+  "nat_rank": 97,
+  "prov_rank": 6,
+  "inner_rank": 5,
+  "ai_code": "0605"
+ },
+ {
+  "city": "许昌",
+  "province": "河南",
+  "gazetteer": "411000",
+  "gdp": 3583.4,
+  "nat_rank": 98,
+  "prov_rank": 6,
+  "inner_rank": 6,
+  "ai_code": "0606"
+ },
+ {
+  "city": "莆田",
+  "province": "福建",
+  "gazetteer": "350300",
+  "gdp": 3579.52,
+  "nat_rank": 99,
+  "prov_rank": 8,
+  "inner_rank": 6,
+  "ai_code": "0806"
+ },
+ {
+  "city": "龙岩",
+  "province": "福建",
+  "gazetteer": "350800",
+  "gdp": 3578.55,
+  "nat_rank": 100,
+  "prov_rank": 8,
+  "inner_rank": 7,
+  "ai_code": "0807"
+ },
+ {
+  "city": "滨州",
+  "province": "山东",
+  "gazetteer": "371600",
+  "gdp": 3558.17,
+  "nat_rank": 101,
+  "prov_rank": 3,
+  "inner_rank": 13,
+  "ai_code": "0313"
+ },
+ {
+  "city": "郴州",
+  "province": "湖南",
+  "gazetteer": "431000",
+  "gdp": 3502.08,
+  "nat_rank": 102,
+  "prov_rank": 9,
+  "inner_rank": 6,
+  "ai_code": "0906"
+ },
+ {
+  "city": "驻马店",
+  "province": "河南",
+  "gazetteer": "411700",
+  "gdp": 3501.64,
+  "nat_rank": 103,
+  "prov_rank": 6,
+  "inner_rank": 7,
+  "ai_code": "0607"
+ },
+ {
+  "city": "商丘",
+  "province": "河南",
+  "gazetteer": "411400",
+  "gdp": 3475.38,
+  "nat_rank": 104,
+  "prov_rank": 6,
+  "inner_rank": 8,
+  "ai_code": "0608"
+ },
+ {
+  "city": "伊犁",
+  "province": "新疆",
+  "gazetteer": "654000",
+  "gdp": 3470.95,
+  "nat_rank": 105,
+  "prov_rank": 23,
+  "inner_rank": 2,
+  "ai_code": "2302"
+ },
+ {
+  "city": "孝感",
+  "province": "湖北",
+  "gazetteer": "420900",
+  "gdp": 3398.86,
+  "nat_rank": 106,
+  "prov_rank": 7,
+  "inner_rank": 5,
+  "ai_code": "0705"
+ },
+ {
+  "city": "德阳",
+  "province": "四川",
+  "gazetteer": "510600",
+  "gdp": 3387.12,
+  "nat_rank": 107,
+  "prov_rank": 5,
+  "inner_rank": 4,
+  "ai_code": "0504"
+ },
+ {
+  "city": "安庆",
+  "province": "安徽",
+  "gazetteer": "340800",
+  "gdp": 3306.08,
+  "nat_rank": 108,
+  "prov_rank": 11,
+  "inner_rank": 5,
+  "ai_code": "1105"
+ },
+ {
+  "city": "聊城",
+  "province": "山东",
+  "gazetteer": "371500",
+  "gdp": 3304.15,
+  "nat_rank": 109,
+  "prov_rank": 3,
+  "inner_rank": 14,
+  "ai_code": "0314"
+ },
+ {
+  "city": "黄冈",
+  "province": "湖北",
+  "gazetteer": "421100",
+  "gdp": 3303.59,
+  "nat_rank": 110,
+  "prov_rank": 7,
+  "inner_rank": 6,
+  "ai_code": "0706"
+ },
+ {
+  "city": "信阳",
+  "province": "河南",
+  "gazetteer": "411500",
+  "gdp": 3196.7,
+  "nat_rank": 111,
+  "prov_rank": 6,
+  "inner_rank": 9,
+  "ai_code": "0609"
+ },
+ {
+  "city": "红河",
+  "province": "云南",
+  "gazetteer": "532500",
+  "gdp": 3154.52,
+  "nat_rank": 112,
+  "prov_rank": 18,
+  "inner_rank": 3,
+  "ai_code": "1803"
+ },
+ {
+  "city": "吉安",
+  "province": "江西",
+  "gazetteer": "360800",
+  "gdp": 3105.67,
+  "nat_rank": 113,
+  "prov_rank": 15,
+  "inner_rank": 6,
+  "ai_code": "1506"
+ },
+ {
+  "city": "咸阳",
+  "province": "陕西",
+  "gazetteer": "610400",
+  "gdp": 3104.53,
+  "nat_rank": 114,
+  "prov_rank": 14,
+  "inner_rank": 3,
+  "ai_code": "1403"
+ },
+ {
+  "city": "柳州",
+  "province": "广西",
+  "gazetteer": "450200",
+  "gdp": 3096.91,
+  "nat_rank": 115,
+  "prov_rank": 19,
+  "inner_rank": 2,
+  "ai_code": "1902"
+ },
+ {
+  "city": "湘潭",
+  "province": "湖南",
+  "gazetteer": "430300",
+  "gdp": 3077.23,
+  "nat_rank": 116,
+  "prov_rank": 9,
+  "inner_rank": 7,
+  "ai_code": "0907"
+ },
+ {
+  "city": "银川",
+  "province": "宁夏",
+  "gazetteer": "640100",
+  "gdp": 3033.52,
+  "nat_rank": 117,
+  "prov_rank": 28,
+  "inner_rank": 1,
+  "ai_code": "2801"
+ },
+ {
+  "city": "汕头",
+  "province": "广东",
+  "gazetteer": "440500",
+  "gdp": 3023.83,
+  "nat_rank": 118,
+  "prov_rank": 1,
+  "inner_rank": 11,
+  "ai_code": "0111"
+ },
+ {
+  "city": "泸州",
+  "province": "四川",
+  "gazetteer": "510500",
+  "gdp": 3004.29,
+  "nat_rank": 119,
+  "prov_rank": 5,
+  "inner_rank": 5,
+  "ai_code": "0505"
+ },
+ {
+  "city": "达州",
+  "province": "四川",
+  "gazetteer": "511700",
+  "gdp": 2990.86,
+  "nat_rank": 120,
+  "prov_rank": 5,
+  "inner_rank": 6,
+  "ai_code": "0506"
+ },
+ {
+  "city": "肇庆",
+  "province": "广东",
+  "gazetteer": "441200",
+  "gdp": 2974.84,
+  "nat_rank": 121,
+  "prov_rank": 1,
+  "inner_rank": 12,
+  "ai_code": "0112"
+ },
+ {
+  "city": "平顶山",
+  "province": "河南",
+  "gazetteer": "410400",
+  "gdp": 2929.4,
+  "nat_rank": 122,
+  "prov_rank": 6,
+  "inner_rank": 10,
+  "ai_code": "0610"
+ },
+ {
+  "city": "马鞍山",
+  "province": "安徽",
+  "gazetteer": "340500",
+  "gdp": 2920.9,
+  "nat_rank": 123,
+  "prov_rank": 11,
+  "inner_rank": 6,
+  "ai_code": "1106"
+ },
+ {
+  "city": "南充",
+  "province": "四川",
+  "gazetteer": "511300",
+  "gdp": 2901.76,
+  "nat_rank": 124,
+  "prov_rank": 5,
+  "inner_rank": 7,
+  "ai_code": "0507"
+ },
+ {
+  "city": "邵阳",
+  "province": "湖南",
+  "gazetteer": "430500",
+  "gdp": 2883.49,
+  "nat_rank": 125,
+  "prov_rank": 9,
+  "inner_rank": 8,
+  "ai_code": "0908"
+ },
+ {
+  "city": "开封",
+  "province": "河南",
+  "gazetteer": "410200",
+  "gdp": 2860.06,
+  "nat_rank": 126,
+  "prov_rank": 6,
+  "inner_rank": 11,
+  "ai_code": "0611"
+ },
+ {
+  "city": "永州",
+  "province": "湖南",
+  "gazetteer": "431100",
+  "gdp": 2829.58,
+  "nat_rank": 127,
+  "prov_rank": 9,
+  "inner_rank": 9,
+  "ai_code": "0909"
+ },
+ {
+  "city": "安阳",
+  "province": "河南",
+  "gazetteer": "410500",
+  "gdp": 2765.8,
+  "nat_rank": 128,
+  "prov_rank": 6,
+  "inner_rank": 12,
+  "ai_code": "0612"
+ },
+ {
+  "city": "十堰",
+  "province": "湖北",
+  "gazetteer": "420300",
+  "gdp": 2704.8,
+  "nat_rank": 129,
+  "prov_rank": 7,
+  "inner_rank": 7,
+  "ai_code": "0707"
+ },
+ {
+  "city": "大庆",
+  "province": "黑龙江",
+  "gazetteer": "230600",
+  "gdp": 2693.2,
+  "nat_rank": 130,
+  "prov_rank": 25,
+  "inner_rank": 2,
+  "ai_code": "2502"
+ },
+ {
+  "city": "日照",
+  "province": "山东",
+  "gazetteer": "371100",
+  "gdp": 2689.96,
+  "nat_rank": 131,
+  "prov_rank": 3,
+  "inner_rank": 15,
+  "ai_code": "0315"
+ },
+ {
+  "city": "玉溪",
+  "province": "云南",
+  "gazetteer": "530400",
+  "gdp": 2688.3,
+  "nat_rank": 132,
+  "prov_rank": 18,
+  "inner_rank": 4,
+  "ai_code": "1804"
+ },
+ {
+  "city": "宝鸡",
+  "province": "陕西",
+  "gazetteer": "610300",
+  "gdp": 2648.87,
+  "nat_rank": 133,
+  "prov_rank": 14,
+  "inner_rank": 4,
+  "ai_code": "1404"
+ },
+ {
+  "city": "昌吉",
+  "province": "新疆",
+  "gazetteer": "652300",
+  "gdp": 2637.67,
+  "nat_rank": 134,
+  "prov_rank": 23,
+  "inner_rank": 3,
+  "ai_code": "2303"
+ },
+ {
+  "city": "亳州",
+  "province": "安徽",
+  "gazetteer": "341600",
+  "gdp": 2621.1,
+  "nat_rank": 135,
+  "prov_rank": 11,
+  "inner_rank": 7,
+  "ai_code": "1107"
+ },
+ {
+  "city": "凉山",
+  "province": "四川",
+  "gazetteer": "513400",
+  "gdp": 2605.75,
+  "nat_rank": 136,
+  "prov_rank": 5,
+  "inner_rank": 8,
+  "ai_code": "0508"
+ },
+ {
+  "city": "荆门",
+  "province": "湖北",
+  "gazetteer": "420800",
+  "gdp": 2602.26,
+  "nat_rank": 137,
+  "prov_rank": 7,
+  "inner_rank": 8,
+  "ai_code": "0708"
+ },
+ {
+  "city": "桂林",
+  "province": "广西",
+  "gazetteer": "450300",
+  "gdp": 2579.53,
+  "nat_rank": 138,
+  "prov_rank": 19,
+  "inner_rank": 3,
+  "ai_code": "1903"
+ },
+ {
+  "city": "吕梁",
+  "province": "山西",
+  "gazetteer": "141100",
+  "gdp": 2575.0,
+  "nat_rank": 139,
+  "prov_rank": 21,
+  "inner_rank": 2,
+  "ai_code": "2102"
+ },
+ {
+  "city": "海口",
+  "province": "海南",
+  "gazetteer": "460100",
+  "gdp": 2562.85,
+  "nat_rank": 140,
+  "prov_rank": 32,
+  "inner_rank": 1,
+  "ai_code": "3201"
+ },
+ {
+  "city": "长治",
+  "province": "山西",
+  "gazetteer": "140400",
+  "gdp": 2558.3,
+  "nat_rank": 141,
+  "prov_rank": 21,
+  "inner_rank": 3,
+  "ai_code": "2103"
+ },
+ {
+  "city": "揭阳",
+  "province": "广东",
+  "gazetteer": "445200",
+  "gdp": 2553.75,
+  "nat_rank": 142,
+  "prov_rank": 1,
+  "inner_rank": 13,
+  "ai_code": "0113"
+ },
+ {
+  "city": "毕节",
+  "province": "贵州",
+  "gazetteer": "",
+  "gdp": 2541.14,
+  "nat_rank": 143,
+  "prov_rank": 22,
+  "inner_rank": 3,
+  "ai_code": "2203"
+ },
+ {
+  "city": "宿州",
+  "province": "安徽",
+  "gazetteer": "341300",
+  "gdp": 2538.4,
+  "nat_rank": 144,
+  "prov_rank": 11,
+  "inner_rank": 8,
+  "ai_code": "1108"
+ },
+ {
+  "city": "临汾",
+  "province": "山西",
+  "gazetteer": "141000",
+  "gdp": 2513.8,
+  "nat_rank": 145,
+  "prov_rank": 21,
+  "inner_rank": 4,
+  "ai_code": "2104"
+ },
+ {
+  "city": "三明",
+  "province": "福建",
+  "gazetteer": "350400",
+  "gdp": 2511.98,
+  "nat_rank": 146,
+  "prov_rank": 8,
+  "inner_rank": 8,
+  "ai_code": "0808"
+ },
+ {
+  "city": "枣庄",
+  "province": "山东",
+  "gazetteer": "370400",
+  "gdp": 2502.52,
+  "nat_rank": 147,
+  "prov_rank": 3,
+  "inner_rank": 16,
+  "ai_code": "0316"
+ },
+ {
+  "city": "乐山",
+  "province": "四川",
+  "gazetteer": "511100",
+  "gdp": 2501.54,
+  "nat_rank": 148,
+  "prov_rank": 5,
+  "inner_rank": 9,
+  "ai_code": "0509"
+ },
+ {
+  "city": "焦作",
+  "province": "河南",
+  "gazetteer": "410800",
+  "gdp": 2479.6,
+  "nat_rank": 149,
+  "prov_rank": 6,
+  "inner_rank": 13,
+  "ai_code": "0613"
+ },
+ {
+  "city": "晋中",
+  "province": "山西",
+  "gazetteer": "140700",
+  "gdp": 2462.6,
+  "nat_rank": 150,
+  "prov_rank": 21,
+  "inner_rank": 5,
+  "ai_code": "2105"
+ },
+ {
+  "city": "玉林",
+  "province": "广西",
+  "gazetteer": "450900",
+  "gdp": 2437.44,
+  "nat_rank": 151,
+  "prov_rank": 19,
+  "inner_rank": 4,
+  "ai_code": "1904"
+ },
+ {
+  "city": "黄石",
+  "province": "湖北",
+  "gazetteer": "420200",
+  "gdp": 2430.28,
+  "nat_rank": 152,
+  "prov_rank": 7,
+  "inner_rank": 9,
+  "ai_code": "0709"
+ },
+ {
+  "city": "晋城",
+  "province": "山西",
+  "gazetteer": "140500",
+  "gdp": 2429.9,
+  "nat_rank": 153,
+  "prov_rank": 21,
+  "inner_rank": 6,
+  "ai_code": "2106"
+ },
+ {
+  "city": "蚌埠",
+  "province": "安徽",
+  "gazetteer": "340300",
+  "gdp": 2421.1,
+  "nat_rank": 154,
+  "prov_rank": 11,
+  "inner_rank": 9,
+  "ai_code": "1109"
+ },
+ {
+  "city": "六安",
+  "province": "安徽",
+  "gazetteer": "341500",
+  "gdp": 2407.3,
+  "nat_rank": 155,
+  "prov_rank": 11,
+  "inner_rank": 10,
+  "ai_code": "1110"
+ },
+ {
+  "city": "赤峰",
+  "province": "内蒙古",
+  "gazetteer": "150400",
+  "gdp": 2407.08,
+  "nat_rank": 156,
+  "prov_rank": 20,
+  "inner_rank": 4,
+  "ai_code": "2004"
+ },
+ {
+  "city": "衢州",
+  "province": "浙江",
+  "gazetteer": "330800",
+  "gdp": 2401.63,
+  "nat_rank": 157,
+  "prov_rank": 4,
+  "inner_rank": 9,
+  "ai_code": "0409"
+ },
+ {
+  "city": "益阳",
+  "province": "湖南",
+  "gazetteer": "430900",
+  "gdp": 2381.46,
+  "nat_rank": 158,
+  "prov_rank": 9,
+  "inner_rank": 10,
+  "ai_code": "0910"
+ },
+ {
+  "city": "延安",
+  "province": "陕西",
+  "gazetteer": "610600",
+  "gdp": 2372.17,
+  "nat_rank": 159,
+  "prov_rank": 14,
+  "inner_rank": 5,
+  "ai_code": "1405"
+ },
+ {
+  "city": "舟山",
+  "province": "浙江",
+  "gazetteer": "330900",
+  "gdp": 2346.1,
+  "nat_rank": 160,
+  "prov_rank": 4,
+  "inner_rank": 10,
+  "ai_code": "0410"
+ },
+ {
+  "city": "清远",
+  "province": "广东",
+  "gazetteer": "441800",
+  "gdp": 2317.47,
+  "nat_rank": 161,
+  "prov_rank": 1,
+  "inner_rank": 14,
+  "ai_code": "0114"
+ },
+ {
+  "city": "丽水",
+  "province": "浙江",
+  "gazetteer": "331100",
+  "gdp": 2301.4,
+  "nat_rank": 162,
+  "prov_rank": 4,
+  "inner_rank": 11,
+  "ai_code": "0411"
+ },
+ {
+  "city": "抚州",
+  "province": "江西",
+  "gazetteer": "361000",
+  "gdp": 2298.11,
+  "nat_rank": 163,
+  "prov_rank": 15,
+  "inner_rank": 7,
+  "ai_code": "1507"
+ },
+ {
+  "city": "运城",
+  "province": "山西",
+  "gazetteer": "140800",
+  "gdp": 2248.0,
+  "nat_rank": 164,
+  "prov_rank": 21,
+  "inner_rank": 7,
+  "ai_code": "2107"
+ },
+ {
+  "city": "娄底",
+  "province": "湖南",
+  "gazetteer": "431300",
+  "gdp": 2237.3,
+  "nat_rank": 165,
+  "prov_rank": 9,
+  "inner_rank": 11,
+  "ai_code": "0911"
+ },
+ {
+  "city": "渭南",
+  "province": "陕西",
+  "gazetteer": "610500",
+  "gdp": 2231.76,
+  "nat_rank": 166,
+  "prov_rank": 14,
+  "inner_rank": 6,
+  "ai_code": "1406"
+ },
+ {
+  "city": "秦皇岛",
+  "province": "河北",
+  "gazetteer": "130300",
+  "gdp": 2200.4,
+  "nat_rank": 167,
+  "prov_rank": 13,
+  "inner_rank": 7,
+  "ai_code": "1307"
+ },
+ {
+  "city": "怀化",
+  "province": "湖南",
+  "gazetteer": "431200",
+  "gdp": 2191.55,
+  "nat_rank": 168,
+  "prov_rank": 9,
+  "inner_rank": 12,
+  "ai_code": "0912"
+ },
+ {
+  "city": "南平",
+  "province": "福建",
+  "gazetteer": "350700",
+  "gdp": 2189.73,
+  "nat_rank": 169,
+  "prov_rank": 8,
+  "inner_rank": 9,
+  "ai_code": "0809"
+ },
+ {
+  "city": "鞍山",
+  "province": "辽宁",
+  "gazetteer": "210300",
+  "gdp": 2180.4,
+  "nat_rank": 170,
+  "prov_rank": 16,
+  "inner_rank": 3,
+  "ai_code": "1603"
+ },
+ {
+  "city": "宣城",
+  "province": "安徽",
+  "gazetteer": "341800",
+  "gdp": 2148.6,
+  "nat_rank": 171,
+  "prov_rank": 11,
+  "inner_rank": 11,
+  "ai_code": "1111"
+ },
+ {
+  "city": "濮阳",
+  "province": "河南",
+  "gazetteer": "410900",
+  "gdp": 2106.17,
+  "nat_rank": 172,
+  "prov_rank": 6,
+  "inner_rank": 14,
+  "ai_code": "0614"
+ },
+ {
+  "city": "昭通",
+  "province": "云南",
+  "gazetteer": "530600",
+  "gdp": 2103.4,
+  "nat_rank": 173,
+  "prov_rank": 18,
+  "inner_rank": 5,
+  "ai_code": "1805"
+ },
+ {
+  "city": "百色",
+  "province": "广西",
+  "gazetteer": "451000",
+  "gdp": 2101.34,
+  "nat_rank": 174,
+  "prov_rank": 19,
+  "inner_rank": 5,
+  "ai_code": "1905"
+ },
+ {
+  "city": "大理州",
+  "province": "-",
+  "gazetteer": "",
+  "gdp": 2087.51,
+  "nat_rank": 175,
+  "prov_rank": 29,
+  "inner_rank": 1,
+  "ai_code": "2901"
+ },
+ {
+  "city": "内江",
+  "province": "四川",
+  "gazetteer": "511000",
+  "gdp": 2050.66,
+  "nat_rank": 176,
+  "prov_rank": 5,
+  "inner_rank": 10,
+  "ai_code": "0510"
+ },
+ {
+  "city": "阿克苏",
+  "province": "新疆",
+  "gazetteer": "652900",
+  "gdp": 2042.98,
+  "nat_rank": 177,
+  "prov_rank": 23,
+  "inner_rank": 4,
+  "ai_code": "2304"
+ },
+ {
+  "city": "楚雄",
+  "province": "云南",
+  "gazetteer": "532300",
+  "gdp": 2040.17,
+  "nat_rank": 178,
+  "prov_rank": 18,
+  "inner_rank": 6,
+  "ai_code": "1806"
+ },
+ {
+  "city": "咸宁",
+  "province": "湖北",
+  "gazetteer": "421200",
+  "gdp": 2033.31,
+  "nat_rank": 179,
+  "prov_rank": 7,
+  "inner_rank": 10,
+  "ai_code": "0710"
+ },
+ {
+  "city": "衡水",
+  "province": "河北",
+  "gazetteer": "131100",
+  "gdp": 2011.8,
+  "nat_rank": 180,
+  "prov_rank": 13,
+  "inner_rank": 8,
+  "ai_code": "1308"
+ },
+ {
+  "city": "眉山",
+  "province": "四川",
+  "gazetteer": "511400",
+  "gdp": 2008.72,
+  "nat_rank": 181,
+  "prov_rank": 5,
+  "inner_rank": 11,
+  "ai_code": "0511"
+ },
+ {
+  "city": "黔南",
+  "province": "贵州",
+  "gazetteer": "522700",
+  "gdp": 2008.49,
+  "nat_rank": 182,
+  "prov_rank": 22,
+  "inner_rank": 4,
+  "ai_code": "2204"
+ },
+ {
+  "city": "汉中",
+  "province": "陕西",
+  "gazetteer": "610700",
+  "gdp": 2003.89,
+  "nat_rank": 183,
+  "prov_rank": 14,
+  "inner_rank": 7,
+  "ai_code": "1407"
+ },
+ {
+  "city": "自贡",
+  "province": "四川",
+  "gazetteer": "510300",
+  "gdp": 2003.66,
+  "nat_rank": 184,
+  "prov_rank": 5,
+  "inner_rank": 12,
+  "ai_code": "0512"
+ },
+ {
+  "city": "遂宁",
+  "province": "四川",
+  "gazetteer": "510900",
+  "gdp": 2002.14,
+  "nat_rank": 185,
+  "prov_rank": 5,
+  "inner_rank": 13,
+  "ai_code": "0513"
+ },
+ {
+  "city": "承德",
+  "province": "河北",
+  "gazetteer": "130800",
+  "gdp": 2001.7,
+  "nat_rank": 186,
+  "prov_rank": 13,
+  "inner_rank": 9,
+  "ai_code": "1309"
+ },
+ {
+  "city": "北海",
+  "province": "广西",
+  "gazetteer": "450500",
+  "gdp": 1974.04,
+  "nat_rank": 187,
+  "prov_rank": 19,
+  "inner_rank": 6,
+  "ai_code": "1906"
+ },
+ {
+  "city": "张家口",
+  "province": "河北",
+  "gazetteer": "130700",
+  "gdp": 1970.7,
+  "nat_rank": 188,
+  "prov_rank": 13,
+  "inner_rank": 10,
+  "ai_code": "1310"
+ },
+ {
+  "city": "漯河",
+  "province": "河南",
+  "gazetteer": "411100",
+  "gdp": 1954.0,
+  "nat_rank": 189,
+  "prov_rank": 6,
+  "inner_rank": 15,
+  "ai_code": "0615"
+ },
+ {
+  "city": "西宁",
+  "province": "青海",
+  "gazetteer": "630100",
+  "gdp": 1914.8,
+  "nat_rank": 190,
+  "prov_rank": 30,
+  "inner_rank": 1,
+  "ai_code": "3001"
+ },
+ {
+  "city": "钦州",
+  "province": "广西",
+  "gazetteer": "450700",
+  "gdp": 1907.61,
+  "nat_rank": 191,
+  "prov_rank": 19,
+  "inner_rank": 7,
+  "ai_code": "1907"
+ },
+ {
+  "city": "大同",
+  "province": "山西",
+  "gazetteer": "140200",
+  "gdp": 1815.0,
+  "nat_rank": 192,
+  "prov_rank": 21,
+  "inner_rank": 8,
+  "ai_code": "2108"
+ },
+ {
+  "city": "六盘水",
+  "province": "贵州",
+  "gazetteer": "520200",
+  "gdp": 1777.75,
+  "nat_rank": 193,
+  "prov_rank": 22,
+  "inner_rank": 5,
+  "ai_code": "2205"
+ },
+ {
+  "city": "喀什",
+  "province": "新疆",
+  "gazetteer": "653100",
+  "gdp": 1752.12,
+  "nat_rank": 194,
+  "prov_rank": 23,
+  "inner_rank": 5,
+  "ai_code": "2305"
+ },
+ {
+  "city": "淮南",
+  "province": "安徽",
+  "gazetteer": "340400",
+  "gdp": 1750.1,
+  "nat_rank": 195,
+  "prov_rank": 11,
+  "inner_rank": 12,
+  "ai_code": "1112"
+ },
+ {
+  "city": "呼伦贝尔",
+  "province": "内蒙古",
+  "gazetteer": "150700",
+  "gdp": 1749.74,
+  "nat_rank": 196,
+  "prov_rank": 20,
+  "inner_rank": 5,
+  "ai_code": "2005"
+ },
+ {
+  "city": "恩施州",
+  "province": "-",
+  "gazetteer": "",
+  "gdp": 1741.97,
+  "nat_rank": 197,
+  "prov_rank": 29,
+  "inner_rank": 2,
+  "ai_code": "2902"
+ },
+ {
+  "city": "通辽",
+  "province": "内蒙古",
+  "gazetteer": "150500",
+  "gdp": 1737.71,
+  "nat_rank": 198,
+  "prov_rank": 20,
+  "inner_rank": 6,
+  "ai_code": "2006"
+ },
+ {
+  "city": "巴州",
+  "province": "-",
+  "gazetteer": "",
+  "gdp": 1723.53,
+  "nat_rank": 199,
+  "prov_rank": 29,
+  "inner_rank": 3,
+  "ai_code": "2903"
+ },
+ {
+  "city": "铜仁",
+  "province": "贵州",
+  "gazetteer": "",
+  "gdp": 1722.66,
+  "nat_rank": 200,
+  "prov_rank": 22,
+  "inner_rank": 6,
+  "ai_code": "2206"
+ },
+ {
+  "city": "梧州",
+  "province": "广西",
+  "gazetteer": "450400",
+  "gdp": 1719.79,
+  "nat_rank": 201,
+  "prov_rank": 19,
+  "inner_rank": 8,
+  "ai_code": "1908"
+ },
+ {
+  "city": "韶关",
+  "province": "广东",
+  "gazetteer": "440200",
+  "gdp": 1705.1,
+  "nat_rank": 202,
+  "prov_rank": 1,
+  "inner_rank": 15,
+  "ai_code": "0115"
+ },
+ {
+  "city": "三门峡",
+  "province": "河南",
+  "gazetteer": "411200",
+  "gdp": 1702.61,
+  "nat_rank": 203,
+  "prov_rank": 6,
+  "inner_rank": 16,
+  "ai_code": "0616"
+ },
+ {
+  "city": "吉林市",
+  "province": "吉林",
+  "gazetteer": "220200",
+  "gdp": 1702.32,
+  "nat_rank": 204,
+  "prov_rank": 26,
+  "inner_rank": 2,
+  "ai_code": "2602"
+ },
+ {
+  "city": "广安",
+  "province": "四川",
+  "gazetteer": "511600",
+  "gdp": 1700.87,
+  "nat_rank": 205,
+  "prov_rank": 5,
+  "inner_rank": 14,
+  "ai_code": "0514"
+ },
+ {
+  "city": "阳江",
+  "province": "广东",
+  "gazetteer": "441700",
+  "gdp": 1671.22,
+  "nat_rank": 206,
+  "prov_rank": 1,
+  "inner_rank": 16,
+  "ai_code": "0116"
+ },
+ {
+  "city": "文山",
+  "province": "云南",
+  "gazetteer": "532600",
+  "gdp": 1632.64,
+  "nat_rank": 207,
+  "prov_rank": 18,
+  "inner_rank": 7,
+  "ai_code": "1807"
+ },
+ {
+  "city": "贵港",
+  "province": "广西",
+  "gazetteer": "450800",
+  "gdp": 1628.44,
+  "nat_rank": 208,
+  "prov_rank": 19,
+  "inner_rank": 9,
+  "ai_code": "1909"
+ },
+ {
+  "city": "梅州",
+  "province": "广东",
+  "gazetteer": "441400",
+  "gdp": 1583.23,
+  "nat_rank": 209,
+  "prov_rank": 1,
+  "inner_rank": 17,
+  "ai_code": "0117"
+ },
+ {
+  "city": "营口",
+  "province": "辽宁",
+  "gazetteer": "210800",
+  "gdp": 1570.2,
+  "nat_rank": 210,
+  "prov_rank": 16,
+  "inner_rank": 4,
+  "ai_code": "1604"
+ },
+ {
+  "city": "汕尾",
+  "province": "广东",
+  "gazetteer": "441500",
+  "gdp": 1546.3,
+  "nat_rank": 211,
+  "prov_rank": 1,
+  "inner_rank": 18,
+  "ai_code": "0118"
+ },
+ {
+  "city": "黔西南",
+  "province": "贵州",
+  "gazetteer": "522300",
+  "gdp": 1535.28,
+  "nat_rank": 212,
+  "prov_rank": 22,
+  "inner_rank": 7,
+  "ai_code": "2207"
+ },
+ {
+  "city": "随州",
+  "province": "湖北",
+  "gazetteer": "421300",
+  "gdp": 1502.81,
+  "nat_rank": 213,
+  "prov_rank": 7,
+  "inner_rank": 11,
+  "ai_code": "0711"
+ },
+ {
+  "city": "黔东南",
+  "province": "贵州",
+  "gazetteer": "522600",
+  "gdp": 1500.24,
+  "nat_rank": 214,
+  "prov_rank": 22,
+  "inner_rank": 8,
+  "ai_code": "2208"
+ },
+ {
+  "city": "鹰潭",
+  "province": "江西",
+  "gazetteer": "360600",
+  "gdp": 1459.41,
+  "nat_rank": 215,
+  "prov_rank": 15,
+  "inner_rank": 8,
+  "ai_code": "1508"
+ },
+ {
+  "city": "河池",
+  "province": "广西",
+  "gazetteer": "451200",
+  "gdp": 1453.62,
+  "nat_rank": 216,
+  "prov_rank": 19,
+  "inner_rank": 10,
+  "ai_code": "1910"
+ },
+ {
+  "city": "潮州",
+  "province": "广东",
+  "gazetteer": "445100",
+  "gdp": 1452.17,
+  "nat_rank": 217,
+  "prov_rank": 1,
+  "inner_rank": 19,
+  "ai_code": "0119"
+ },
+ {
+  "city": "河源",
+  "province": "广东",
+  "gazetteer": "441600",
+  "gdp": 1434.57,
+  "nat_rank": 218,
+  "prov_rank": 1,
+  "inner_rank": 20,
+  "ai_code": "0120"
+ },
+ {
+  "city": "淮北",
+  "province": "安徽",
+  "gazetteer": "340600",
+  "gdp": 1419.15,
+  "nat_rank": 219,
+  "prov_rank": 11,
+  "inner_rank": 13,
+  "ai_code": "1113"
+ },
+ {
+  "city": "盘锦",
+  "province": "辽宁",
+  "gazetteer": "211100",
+  "gdp": 1417.6,
+  "nat_rank": 220,
+  "prov_rank": 16,
+  "inner_rank": 5,
+  "ai_code": "1605"
+ },
+ {
+  "city": "鄂州",
+  "province": "湖北",
+  "gazetteer": "420700",
+  "gdp": 1416.02,
+  "nat_rank": 221,
+  "prov_rank": 7,
+  "inner_rank": 12,
+  "ai_code": "0712"
+ },
+ {
+  "city": "铜陵",
+  "province": "安徽",
+  "gazetteer": "340700",
+  "gdp": 1415.4,
+  "nat_rank": 222,
+  "prov_rank": 11,
+  "inner_rank": 14,
+  "ai_code": "1114"
+ },
+ {
+  "city": "攀枝花",
+  "province": "四川",
+  "gazetteer": "510400",
+  "gdp": 1409.57,
+  "nat_rank": 223,
+  "prov_rank": 5,
+  "inner_rank": 15,
+  "ai_code": "0515"
+ },
+ {
+  "city": "齐齐哈尔",
+  "province": "黑龙江",
+  "gazetteer": "230200",
+  "gdp": 1402.1,
+  "nat_rank": 224,
+  "prov_rank": 25,
+  "inner_rank": 3,
+  "ai_code": "2503"
+ },
+ {
+  "city": "锦州",
+  "province": "辽宁",
+  "gazetteer": "210700",
+  "gdp": 1365.3,
+  "nat_rank": 225,
+  "prov_rank": 16,
+  "inner_rank": 6,
+  "ai_code": "1606"
+ },
+ {
+  "city": "崇左",
+  "province": "广西",
+  "gazetteer": "451400",
+  "gdp": 1358.64,
+  "nat_rank": 226,
+  "prov_rank": 19,
+  "inner_rank": 11,
+  "ai_code": "1911"
+ },
+ {
+  "city": "广元",
+  "province": "四川",
+  "gazetteer": "510800",
+  "gdp": 1348.78,
+  "nat_rank": 227,
+  "prov_rank": 5,
+  "inner_rank": 16,
+  "ai_code": "0516"
+ },
+ {
+  "city": "保山",
+  "province": "云南",
+  "gazetteer": "530500",
+  "gdp": 1347.01,
+  "nat_rank": 228,
+  "prov_rank": 18,
+  "inner_rank": 8,
+  "ai_code": "1808"
+ },
+ {
+  "city": "云浮",
+  "province": "广东",
+  "gazetteer": "445300",
+  "gdp": 1344.87,
+  "nat_rank": 229,
+  "prov_rank": 1,
+  "inner_rank": 21,
+  "ai_code": "0121"
+ },
+ {
+  "city": "忻州",
+  "province": "山西",
+  "gazetteer": "140900",
+  "gdp": 1330.4,
+  "nat_rank": 230,
+  "prov_rank": 21,
+  "inner_rank": 9,
+  "ai_code": "2109"
+ },
+ {
+  "city": "克拉玛依",
+  "province": "新疆",
+  "gazetteer": "650200",
+  "gdp": 1303.96,
+  "nat_rank": 231,
+  "prov_rank": 23,
+  "inner_rank": 6,
+  "ai_code": "2306"
+ },
+ {
+  "city": "朔州",
+  "province": "山西",
+  "gazetteer": "140600",
+  "gdp": 1303.7,
+  "nat_rank": 232,
+  "prov_rank": 21,
+  "inner_rank": 10,
+  "ai_code": "2110"
+ },
+ {
+  "city": "锡林郭勒",
+  "province": "内蒙古",
+  "gazetteer": "152500",
+  "gdp": 1289.84,
+  "nat_rank": 233,
+  "prov_rank": 20,
+  "inner_rank": 7,
+  "ai_code": "2007"
+ },
+ {
+  "city": "绥化",
+  "province": "黑龙江",
+  "gazetteer": "231200",
+  "gdp": 1285.1,
+  "nat_rank": 234,
+  "prov_rank": 25,
+  "inner_rank": 4,
+  "ai_code": "2504"
+ },
+ {
+  "city": "巴彦淖尔",
+  "province": "内蒙古",
+  "gazetteer": "150800",
+  "gdp": 1277.57,
+  "nat_rank": 235,
+  "prov_rank": 20,
+  "inner_rank": 8,
+  "ai_code": "2008"
+ },
+ {
+  "city": "萍乡",
+  "province": "江西",
+  "gazetteer": "360300",
+  "gdp": 1276.04,
+  "nat_rank": 236,
+  "prov_rank": 15,
+  "inner_rank": 9,
+  "ai_code": "1509"
+ },
+ {
+  "city": "乌兰察布",
+  "province": "内蒙古",
+  "gazetteer": "150900",
+  "gdp": 1260.27,
+  "nat_rank": 237,
+  "prov_rank": 20,
+  "inner_rank": 9,
+  "ai_code": "2009"
+ },
+ {
+  "city": "普洱",
+  "province": "云南",
+  "gazetteer": "530800",
+  "gdp": 1252.4,
+  "nat_rank": 238,
+  "prov_rank": 18,
+  "inner_rank": 9,
+  "ai_code": "1809"
+ },
+ {
+  "city": "庆阳",
+  "province": "甘肃",
+  "gazetteer": "621000",
+  "gdp": 1235.32,
+  "nat_rank": 239,
+  "prov_rank": 27,
+  "inner_rank": 2,
+  "ai_code": "2702"
+ },
+ {
+  "city": "安顺",
+  "province": "贵州",
+  "gazetteer": "520400",
+  "gdp": 1232.35,
+  "nat_rank": 240,
+  "prov_rank": 22,
+  "inner_rank": 9,
+  "ai_code": "2209"
+ },
+ {
+  "city": "池州",
+  "province": "安徽",
+  "gazetteer": "341700",
+  "gdp": 1225.0,
+  "nat_rank": 241,
+  "prov_rank": 11,
+  "inner_rank": 15,
+  "ai_code": "1115"
+ },
+ {
+  "city": "新余",
+  "province": "江西",
+  "gazetteer": "360500",
+  "gdp": 1215.58,
+  "nat_rank": 242,
+  "prov_rank": 15,
+  "inner_rank": 10,
+  "ai_code": "1510"
+ },
+ {
+  "city": "黄山",
+  "province": "安徽",
+  "gazetteer": "341000",
+  "gdp": 1204.9,
+  "nat_rank": 243,
+  "prov_rank": 11,
+  "inner_rank": 16,
+  "ai_code": "1116"
+ },
+ {
+  "city": "防城港",
+  "province": "广西",
+  "gazetteer": "450600",
+  "gdp": 1201.26,
+  "nat_rank": 244,
+  "prov_rank": 19,
+  "inner_rank": 12,
+  "ai_code": "1912"
+ },
+ {
+  "city": "仙桃",
+  "province": "湖北",
+  "gazetteer": "429004",
+  "gdp": 1190.77,
+  "nat_rank": 245,
+  "prov_rank": 7,
+  "inner_rank": 13,
+  "ai_code": "0713"
+ },
+ {
+  "city": "安康",
+  "province": "陕西",
+  "gazetteer": "610900",
+  "gdp": 1190.03,
+  "nat_rank": 246,
+  "prov_rank": 14,
+  "inner_rank": 8,
+  "ai_code": "1408"
+ },
+ {
+  "city": "景德镇",
+  "province": "江西",
+  "gazetteer": "360200",
+  "gdp": 1189.63,
+  "nat_rank": 247,
+  "prov_rank": 15,
+  "inner_rank": 11,
+  "ai_code": "1511"
+ },
+ {
+  "city": "哈密",
+  "province": "新疆",
+  "gazetteer": "",
+  "gdp": 1162.95,
+  "nat_rank": 248,
+  "prov_rank": 23,
+  "inner_rank": 7,
+  "ai_code": "2307"
+ },
+ {
+  "city": "朝阳",
+  "province": "辽宁",
+  "gazetteer": "211300",
+  "gdp": 1156.7,
+  "nat_rank": 249,
+  "prov_rank": 16,
+  "inner_rank": 7,
+  "ai_code": "1607"
+ },
+ {
+  "city": "资阳",
+  "province": "四川",
+  "gazetteer": "512000",
+  "gdp": 1150.81,
+  "nat_rank": 250,
+  "prov_rank": 5,
+  "inner_rank": 17,
+  "ai_code": "0517"
+ },
+ {
+  "city": "鹤壁",
+  "province": "河南",
+  "gazetteer": "410600",
+  "gdp": 1144.12,
+  "nat_rank": 251,
+  "prov_rank": 6,
+  "inner_rank": 17,
+  "ai_code": "0617"
+ },
+ {
+  "city": "雅安",
+  "province": "四川",
+  "gazetteer": "511800",
+  "gdp": 1131.6,
+  "nat_rank": 252,
+  "prov_rank": 5,
+  "inner_rank": 18,
+  "ai_code": "0518"
+ },
+ {
+  "city": "临沧",
+  "province": "云南",
+  "gazetteer": "530900",
+  "gdp": 1127.75,
+  "nat_rank": 253,
+  "prov_rank": 18,
+  "inner_rank": 10,
+  "ai_code": "1810"
+ },
+ {
+  "city": "酒泉",
+  "province": "甘肃",
+  "gazetteer": "620900",
+  "gdp": 1103.6,
+  "nat_rank": 254,
+  "prov_rank": 27,
+  "inner_rank": 3,
+  "ai_code": "2703"
+ },
+ {
+  "city": "牡丹江",
+  "province": "黑龙江",
+  "gazetteer": "231000",
+  "gdp": 1094.8,
+  "nat_rank": 255,
+  "prov_rank": 25,
+  "inner_rank": 5,
+  "ai_code": "2505"
+ },
+ {
+  "city": "拉萨",
+  "province": "西藏",
+  "gazetteer": "540100",
+  "gdp": 1090.99,
+  "nat_rank": 256,
+  "prov_rank": 31,
+  "inner_rank": 1,
+  "ai_code": "3101"
+ },
+ {
+  "city": "延边",
+  "province": "吉林",
+  "gazetteer": "",
+  "gdp": 1064.08,
+  "nat_rank": 257,
+  "prov_rank": 26,
+  "inner_rank": 3,
+  "ai_code": "2603"
+ },
+ {
+  "city": "佳木斯",
+  "province": "黑龙江",
+  "gazetteer": "230800",
+  "gdp": 1052.3,
+  "nat_rank": 258,
+  "prov_rank": 25,
+  "inner_rank": 6,
+  "ai_code": "2506"
+ },
+ {
+  "city": "塔城",
+  "province": "新疆",
+  "gazetteer": "654200",
+  "gdp": 1050.47,
+  "nat_rank": 259,
+  "prov_rank": 23,
+  "inner_rank": 8,
+  "ai_code": "2308"
+ },
+ {
+  "city": "来宾",
+  "province": "广西",
+  "gazetteer": "451300",
+  "gdp": 1049.66,
+  "nat_rank": 260,
+  "prov_rank": 19,
+  "inner_rank": 13,
+  "ai_code": "1913"
+ },
+ {
+  "city": "松原",
+  "province": "吉林",
+  "gazetteer": "220700",
+  "gdp": 1030.6,
+  "nat_rank": 261,
+  "prov_rank": 26,
+  "inner_rank": 4,
+  "ai_code": "2604"
+ },
+ {
+  "city": "丹东",
+  "province": "辽宁",
+  "gazetteer": "210600",
+  "gdp": 1019.2,
+  "nat_rank": 262,
+  "prov_rank": 16,
+  "inner_rank": 8,
+  "ai_code": "1608"
+ },
+ {
+  "city": "潜江",
+  "province": "湖北",
+  "gazetteer": "429005",
+  "gdp": 1014.5,
+  "nat_rank": 263,
+  "prov_rank": 7,
+  "inner_rank": 14,
+  "ai_code": "0714"
+ },
+ {
+  "city": "葫芦岛",
+  "province": "辽宁",
+  "gazetteer": "211400",
+  "gdp": 1013.7,
+  "nat_rank": 264,
+  "prov_rank": 16,
+  "inner_rank": 9,
+  "ai_code": "1609"
+ },
+ {
+  "city": "贺州",
+  "province": "广西",
+  "gazetteer": "451100",
+  "gdp": 1006.74,
+  "nat_rank": 265,
+  "prov_rank": 19,
+  "inner_rank": 14,
+  "ai_code": "1914"
+ },
+ {
+  "city": "本溪",
+  "province": "辽宁",
+  "gazetteer": "210500",
+  "gdp": 1006.0,
+  "nat_rank": 266,
+  "prov_rank": 16,
+  "inner_rank": 10,
+  "ai_code": "1610"
+ },
+ {
+  "city": "抚顺",
+  "province": "辽宁",
+  "gazetteer": "210400",
+  "gdp": 1003.8,
+  "nat_rank": 267,
+  "prov_rank": 16,
+  "inner_rank": 11,
+  "ai_code": "1611"
+ },
+ {
+  "city": "辽阳",
+  "province": "辽宁",
+  "gazetteer": "211000",
+  "gdp": 1001.2,
+  "nat_rank": 268,
+  "prov_rank": 16,
+  "inner_rank": 12,
+  "ai_code": "1612"
+ },
+ {
+  "city": "天水",
+  "province": "甘肃",
+  "gazetteer": "620500",
+  "gdp": 980.88,
+  "nat_rank": 269,
+  "prov_rank": 27,
+  "inner_rank": 4,
+  "ai_code": "2704"
+ },
+ {
+  "city": "吴忠",
+  "province": "宁夏",
+  "gazetteer": "640300",
+  "gdp": 961.67,
+  "nat_rank": 270,
+  "prov_rank": 28,
+  "inner_rank": 2,
+  "ai_code": "2802"
+ },
+ {
+  "city": "西双版纳",
+  "province": "云南",
+  "gazetteer": "532800",
+  "gdp": 940.83,
+  "nat_rank": 271,
+  "prov_rank": 18,
+  "inner_rank": 11,
+  "ai_code": "1811"
+ },
+ {
+  "city": "海西",
+  "province": "青海",
+  "gazetteer": "632800",
+  "gdp": 917.29,
+  "nat_rank": 272,
+  "prov_rank": 30,
+  "inner_rank": 2,
+  "ai_code": "3002"
+ },
+ {
+  "city": "巴中",
+  "province": "四川",
+  "gazetteer": "511900",
+  "gdp": 916.64,
+  "nat_rank": 273,
+  "prov_rank": 5,
+  "inner_rank": 19,
+  "ai_code": "0519"
+ },
+ {
+  "city": "湘西",
+  "province": "湖南",
+  "gazetteer": "433100",
+  "gdp": 889.5,
+  "nat_rank": 274,
+  "prov_rank": 9,
+  "inner_rank": 13,
+  "ai_code": "0913"
+ },
+ {
+  "city": "阳泉",
+  "province": "山西",
+  "gazetteer": "140300",
+  "gdp": 870.6,
+  "nat_rank": 275,
+  "prov_rank": 21,
+  "inner_rank": 11,
+  "ai_code": "2111"
+ },
+ {
+  "city": "兴安盟",
+  "province": "内蒙古",
+  "gazetteer": "152200",
+  "gdp": 850.09,
+  "nat_rank": 276,
+  "prov_rank": 20,
+  "inner_rank": 10,
+  "ai_code": "2010"
+ },
+ {
+  "city": "天门",
+  "province": "湖北",
+  "gazetteer": "429006",
+  "gdp": 831.53,
+  "nat_rank": 277,
+  "prov_rank": 7,
+  "inner_rank": 15,
+  "ai_code": "0715"
+ },
+ {
+  "city": "商洛",
+  "province": "陕西",
+  "gazetteer": "611000",
+  "gdp": 823.92,
+  "nat_rank": 278,
+  "prov_rank": 14,
+  "inner_rank": 9,
+  "ai_code": "1409"
+ },
+ {
+  "city": "济源",
+  "province": "河南",
+  "gazetteer": "410881",
+  "gdp": 807.81,
+  "nat_rank": 279,
+  "prov_rank": 6,
+  "inner_rank": 18,
+  "ai_code": "0618"
+ },
+ {
+  "city": "武威",
+  "province": "甘肃",
+  "gazetteer": "620600",
+  "gdp": 802.27,
+  "nat_rank": 280,
+  "prov_rank": 27,
+  "inner_rank": 5,
+  "ai_code": "2705"
+ },
+ {
+  "city": "定西",
+  "province": "甘肃",
+  "gazetteer": "621100",
+  "gdp": 793.9,
+  "nat_rank": 281,
+  "prov_rank": 27,
+  "inner_rank": 6,
+  "ai_code": "2706"
+ },
+ {
+  "city": "白银",
+  "province": "甘肃",
+  "gazetteer": "620400",
+  "gdp": 789.23,
+  "nat_rank": 282,
+  "prov_rank": 27,
+  "inner_rank": 7,
+  "ai_code": "2707"
+ },
+ {
+  "city": "铁岭",
+  "province": "辽宁",
+  "gazetteer": "211200",
+  "gdp": 788.9,
+  "nat_rank": 283,
+  "prov_rank": 16,
+  "inner_rank": 13,
+  "ai_code": "1613"
+ },
+ {
+  "city": "平凉",
+  "province": "甘肃",
+  "gazetteer": "620800",
+  "gdp": 754.88,
+  "nat_rank": 284,
+  "prov_rank": 27,
+  "inner_rank": 8,
+  "ai_code": "2708"
+ },
+ {
+  "city": "丽江",
+  "province": "云南",
+  "gazetteer": "530700",
+  "gdp": 744.27,
+  "nat_rank": 285,
+  "prov_rank": 18,
+  "inner_rank": 12,
+  "ai_code": "1812"
+ },
+ {
+  "city": "黑河",
+  "province": "黑龙江",
+  "gazetteer": "231100",
+  "gdp": 742.3,
+  "nat_rank": 286,
+  "prov_rank": 25,
+  "inner_rank": 7,
+  "ai_code": "2507"
+ },
+ {
+  "city": "张掖",
+  "province": "甘肃",
+  "gazetteer": "620700",
+  "gdp": 734.35,
+  "nat_rank": 287,
+  "prov_rank": 27,
+  "inner_rank": 9,
+  "ai_code": "2709"
+ },
+ {
+  "city": "陇南",
+  "province": "甘肃",
+  "gazetteer": "621200",
+  "gdp": 716.0,
+  "nat_rank": 288,
+  "prov_rank": 27,
+  "inner_rank": 10,
+  "ai_code": "2710"
+ },
+ {
+  "city": "金昌",
+  "province": "甘肃",
+  "gazetteer": "620300",
+  "gdp": 670.24,
+  "nat_rank": 289,
+  "prov_rank": 27,
+  "inner_rank": 11,
+  "ai_code": "2711"
+ },
+ {
+  "city": "吐鲁番",
+  "province": "新疆",
+  "gazetteer": "",
+  "gdp": 668.1,
+  "nat_rank": 290,
+  "prov_rank": 23,
+  "inner_rank": 9,
+  "ai_code": "2309"
+ },
+ {
+  "city": "张家界",
+  "province": "湖南",
+  "gazetteer": "430800",
+  "gdp": 667.83,
+  "nat_rank": 291,
+  "prov_rank": 9,
+  "inner_rank": 14,
+  "ai_code": "0914"
+ },
+ {
+  "city": "阜新",
+  "province": "辽宁",
+  "gazetteer": "210900",
+  "gdp": 651.8,
+  "nat_rank": 292,
+  "prov_rank": 16,
+  "inner_rank": 14,
+  "ai_code": "1614"
+ },
+ {
+  "city": "鸡西",
+  "province": "黑龙江",
+  "gazetteer": "230300",
+  "gdp": 648.5,
+  "nat_rank": 293,
+  "prov_rank": 25,
+  "inner_rank": 8,
+  "ai_code": "2508"
+ },
+ {
+  "city": "德宏",
+  "province": "云南",
+  "gazetteer": "533100",
+  "gdp": 648.07,
+  "nat_rank": 294,
+  "prov_rank": 18,
+  "inner_rank": 13,
+  "ai_code": "1813"
+ },
+ {
+  "city": "中卫",
+  "province": "宁夏",
+  "gazetteer": "640500",
+  "gdp": 633.38,
+  "nat_rank": 295,
+  "prov_rank": 28,
+  "inner_rank": 3,
+  "ai_code": "2803"
+ },
+ {
+  "city": "白城",
+  "province": "吉林",
+  "gazetteer": "220800",
+  "gdp": 626.52,
+  "nat_rank": 296,
+  "prov_rank": 26,
+  "inner_rank": 5,
+  "ai_code": "2605"
+ },
+ {
+  "city": "海东",
+  "province": "青海",
+  "gazetteer": "",
+  "gdp": 615.8,
+  "nat_rank": 297,
+  "prov_rank": 30,
+  "inner_rank": 3,
+  "ai_code": "3003"
+ },
+ {
+  "city": "甘孜",
+  "province": "四川",
+  "gazetteer": "513300",
+  "gdp": 613.11,
+  "nat_rank": 298,
+  "prov_rank": 5,
+  "inner_rank": 20,
+  "ai_code": "0520"
+ },
+ {
+  "city": "铜川",
+  "province": "陕西",
+  "gazetteer": "610200",
+  "gdp": 607.15,
+  "nat_rank": 299,
+  "prov_rank": 14,
+  "inner_rank": 10,
+  "ai_code": "1410"
+ },
+ {
+  "city": "四平",
+  "province": "吉林",
+  "gazetteer": "220300",
+  "gdp": 601.57,
+  "nat_rank": 300,
+  "prov_rank": 26,
+  "inner_rank": 6,
+  "ai_code": "2606"
+ },
+ {
+  "city": "阿坝",
+  "province": "四川",
+  "gazetteer": "513200",
+  "gdp": 601.19,
+  "nat_rank": 301,
+  "prov_rank": 5,
+  "inner_rank": 21,
+  "ai_code": "0521"
+ },
+ {
+  "city": "通化",
+  "province": "吉林",
+  "gazetteer": "220500",
+  "gdp": 592.14,
+  "nat_rank": 302,
+  "prov_rank": 26,
+  "inner_rank": 7,
+  "ai_code": "2607"
+ },
+ {
+  "city": "白山",
+  "province": "吉林",
+  "gazetteer": "220600",
+  "gdp": 590.17,
+  "nat_rank": 303,
+  "prov_rank": 26,
+  "inner_rank": 8,
+  "ai_code": "2608"
+ },
+ {
+  "city": "石嘴山",
+  "province": "宁夏",
+  "gazetteer": "640200",
+  "gdp": 579.84,
+  "nat_rank": 304,
+  "prov_rank": 28,
+  "inner_rank": 4,
+  "ai_code": "2804"
+ },
+ {
+  "city": "博州",
+  "province": "新疆",
+  "gazetteer": "",
+  "gdp": 575.0,
+  "nat_rank": 305,
+  "prov_rank": 23,
+  "inner_rank": 10,
+  "ai_code": "2310"
+ },
+ {
+  "city": "双鸭山",
+  "province": "黑龙江",
+  "gazetteer": "230500",
+  "gdp": 571.1,
+  "nat_rank": 306,
+  "prov_rank": 25,
+  "inner_rank": 9,
+  "ai_code": "2509"
+ },
+ {
+  "city": "辽源",
+  "province": "吉林",
+  "gazetteer": "220400",
+  "gdp": 547.09,
+  "nat_rank": 307,
+  "prov_rank": 26,
+  "inner_rank": 9,
+  "ai_code": "2609"
+ },
+ {
+  "city": "临夏",
+  "province": "甘肃",
+  "gazetteer": "622900",
+  "gdp": 546.6,
+  "nat_rank": 308,
+  "prov_rank": 27,
+  "inner_rank": 12,
+  "ai_code": "2712"
+ },
+ {
+  "city": "乌海",
+  "province": "内蒙古",
+  "gazetteer": "150300",
+  "gdp": 540.75,
+  "nat_rank": 309,
+  "prov_rank": 20,
+  "inner_rank": 11,
+  "ai_code": "2011"
+ },
+ {
+  "city": "日喀则",
+  "province": "西藏",
+  "gazetteer": "",
+  "gdp": 509.87,
+  "nat_rank": 310,
+  "prov_rank": 31,
+  "inner_rank": 2,
+  "ai_code": "3102"
+ },
+ {
+  "city": "固原",
+  "province": "宁夏",
+  "gazetteer": "640400",
+  "gdp": 488.07,
+  "nat_rank": 311,
+  "prov_rank": 28,
+  "inner_rank": 5,
+  "ai_code": "2805"
+ },
+ {
+  "city": "阿勒泰",
+  "province": "新疆",
+  "gazetteer": "654300",
+  "gdp": 484.21,
+  "nat_rank": 312,
+  "prov_rank": 23,
+  "inner_rank": 11,
+  "ai_code": "2311"
+ },
+ {
+  "city": "五家渠",
+  "province": "新疆",
+  "gazetteer": "659004",
+  "gdp": 452.18,
+  "nat_rank": 313,
+  "prov_rank": 23,
+  "inner_rank": 12,
+  "ai_code": "2312"
+ },
+ {
+  "city": "昌都",
+  "province": "西藏",
+  "gazetteer": "540300",
+  "gdp": 424.86,
+  "nat_rank": 314,
+  "prov_rank": 31,
+  "inner_rank": 3,
+  "ai_code": "3103"
+ },
+ {
+  "city": "阿拉善盟",
+  "province": "内蒙古",
+  "gazetteer": "152900",
+  "gdp": 418.8,
+  "nat_rank": 315,
+  "prov_rank": 20,
+  "inner_rank": 12,
+  "ai_code": "2012"
+ },
+ {
+  "city": "鹤岗",
+  "province": "黑龙江",
+  "gazetteer": "230400",
+  "gdp": 392.2,
+  "nat_rank": 316,
+  "prov_rank": 25,
+  "inner_rank": 10,
+  "ai_code": "2510"
+ },
+ {
+  "city": "嘉峪关",
+  "province": "甘肃",
+  "gazetteer": "620200",
+  "gdp": 391.0,
+  "nat_rank": 317,
+  "prov_rank": 27,
+  "inner_rank": 13,
+  "ai_code": "2713"
+ },
+ {
+  "city": "伊春",
+  "province": "黑龙江",
+  "gazetteer": "230700",
+  "gdp": 380.9,
+  "nat_rank": 318,
+  "prov_rank": 25,
+  "inner_rank": 11,
+  "ai_code": "2511"
+ },
+ {
+  "city": "山南",
+  "province": "西藏",
+  "gazetteer": "",
+  "gdp": 331.8,
+  "nat_rank": 319,
+  "prov_rank": 31,
+  "inner_rank": 4,
+  "ai_code": "3104"
+ },
+ {
+  "city": "迪庆",
+  "province": "云南",
+  "gazetteer": "533400",
+  "gdp": 316.65,
+  "nat_rank": 320,
+  "prov_rank": 18,
+  "inner_rank": 14,
+  "ai_code": "1814"
+ },
+ {
+  "city": "林芝",
+  "province": "西藏",
+  "gazetteer": "",
+  "gdp": 292.34,
+  "nat_rank": 321,
+  "prov_rank": 31,
+  "inner_rank": 5,
+  "ai_code": "3105"
+ },
+ {
+  "city": "怒江",
+  "province": "云南",
+  "gazetteer": "533300",
+  "gdp": 288.98,
+  "nat_rank": 322,
+  "prov_rank": 18,
+  "inner_rank": 15,
+  "ai_code": "1815"
+ },
+ {
+  "city": "甘南",
+  "province": "甘肃",
+  "gazetteer": "623000",
+  "gdp": 275.62,
+  "nat_rank": 323,
+  "prov_rank": 27,
+  "inner_rank": 14,
+  "ai_code": "2714"
+ },
+ {
+  "city": "克州",
+  "province": "新疆",
+  "gazetteer": "",
+  "gdp": 272.24,
+  "nat_rank": 324,
+  "prov_rank": 23,
+  "inner_rank": 13,
+  "ai_code": "2313"
+ },
+ {
+  "city": "那曲",
+  "province": "西藏",
+  "gazetteer": "",
+  "gdp": 267.83,
+  "nat_rank": 325,
+  "prov_rank": 31,
+  "inner_rank": 6,
+  "ai_code": "3106"
+ },
+ {
+  "city": "七台河",
+  "province": "黑龙江",
+  "gazetteer": "230900",
+  "gdp": 249.4,
+  "nat_rank": 326,
+  "prov_rank": 25,
+  "inner_rank": 12,
+  "ai_code": "2512"
+ },
+ {
+  "city": "海南州",
+  "province": "青海",
+  "gazetteer": "",
+  "gdp": 246.26,
+  "nat_rank": 327,
+  "prov_rank": 30,
+  "inner_rank": 4,
+  "ai_code": "3004"
+ },
+ {
+  "city": "铁门关",
+  "province": "新疆",
+  "gazetteer": "659006",
+  "gdp": 203.01,
+  "nat_rank": 328,
+  "prov_rank": 23,
+  "inner_rank": 14,
+  "ai_code": "2314"
+ },
+ {
+  "city": "大兴安岭",
+  "province": "黑龙江",
+  "gazetteer": "232700",
+  "gdp": 177.5,
+  "nat_rank": 329,
+  "prov_rank": 25,
+  "inner_rank": 13,
+  "ai_code": "2513"
+ },
+ {
+  "city": "黄南",
+  "province": "青海",
+  "gazetteer": "632300",
+  "gdp": 124.17,
+  "nat_rank": 330,
+  "prov_rank": 30,
+  "inner_rank": 5,
+  "ai_code": "3005"
+ },
+ {
+  "city": "海北",
+  "province": "青海",
+  "gazetteer": "632200",
+  "gdp": 122.5,
+  "nat_rank": 331,
+  "prov_rank": 30,
+  "inner_rank": 6,
+  "ai_code": "3006"
+ },
+ {
+  "city": "双河",
+  "province": "新疆",
+  "gazetteer": "659007",
+  "gdp": 108.18,
+  "nat_rank": 332,
+  "prov_rank": 23,
+  "inner_rank": 15,
+  "ai_code": "2315"
+ },
+ {
+  "city": "玉树",
+  "province": "青海",
+  "gazetteer": "632700",
+  "gdp": 97.43,
+  "nat_rank": 333,
+  "prov_rank": 30,
+  "inner_rank": 7,
+  "ai_code": "3007"
+ },
+ {
+  "city": "果洛",
+  "province": "青海",
+  "gazetteer": "632600",
+  "gdp": 73.15,
+  "nat_rank": 334,
+  "prov_rank": 30,
+  "inner_rank": 8,
+  "ai_code": "3008"
+ },
+ {
+  "city": "神农架",
+  "province": "湖北",
+  "gazetteer": "",
+  "gdp": 52.28,
+  "nat_rank": 335,
+  "prov_rank": 7,
+  "inner_rank": 16,
+  "ai_code": "0716"
+ },
+ {
+  "city": "长白山",
+  "province": "吉林",
+  "gazetteer": "",
+  "gdp": 20.26,
+  "nat_rank": 336,
+  "prov_rank": 26,
+  "inner_rank": 10,
+  "ai_code": "2610"
+ },
+ {
+  "city": "北京",
+  "province": "北京",
+  "gazetteer": "",
+  "gdp": 52100.0,
+  "nat_rank": 0,
+  "prov_rank": "a",
+  "inner_rank": 1,
+  "ai_code": "0a01"
+ },
+ {
+  "city": "上海",
+  "province": "上海",
+  "gazetteer": "",
+  "gdp": 53926.71,
+  "nat_rank": 0,
+  "prov_rank": "b",
+  "inner_rank": 1,
+  "ai_code": "0b01"
+ },
+ {
+  "city": "天津",
+  "province": "天津",
+  "gazetteer": "",
+  "gdp": 18300.0,
+  "nat_rank": 0,
+  "prov_rank": "c",
+  "inner_rank": 1,
+  "ai_code": "0c01"
+ },
+ {
+  "city": "重庆",
+  "province": "重庆",
+  "gazetteer": "",
+  "gdp": 32700.0,
+  "nat_rank": 0,
+  "prov_rank": "d",
+  "inner_rank": 1,
+  "ai_code": "0d01"
+ }
+]
