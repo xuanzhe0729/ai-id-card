@@ -305,9 +305,9 @@
   "gazetteer": "530100",
   "gdp": 8637.45,
   "nat_rank": 31,
-  "prov_rank": 18,
+  "prov_rank": 17,
   "inner_rank": 1,
-  "ai_code": "1801"
+  "ai_code": "1701"
  },
  {
   "city": "潍坊",
@@ -935,9 +935,9 @@
   "gazetteer": "530300",
   "gdp": 3777.6,
   "nat_rank": 94,
-  "prov_rank": 18,
+  "prov_rank": 17,
   "inner_rank": 2,
-  "ai_code": "1802"
+  "ai_code": "1702"
  },
  {
   "city": "阜阳",
@@ -1115,9 +1115,9 @@
   "gazetteer": "532500",
   "gdp": 3154.52,
   "nat_rank": 112,
-  "prov_rank": 18,
+  "prov_rank": 17,
   "inner_rank": 3,
-  "ai_code": "1803"
+  "ai_code": "1703"
  },
  {
   "city": "吉安",
@@ -1315,9 +1315,9 @@
   "gazetteer": "530400",
   "gdp": 2688.3,
   "nat_rank": 132,
-  "prov_rank": 18,
+  "prov_rank": 17,
   "inner_rank": 4,
-  "ai_code": "1804"
+  "ai_code": "1704"
  },
  {
   "city": "宝鸡",
@@ -1395,9 +1395,9 @@
   "gazetteer": "460100",
   "gdp": 2562.85,
   "nat_rank": 140,
-  "prov_rank": 32,
+  "prov_rank": 31,
   "inner_rank": 1,
-  "ai_code": "3201"
+  "ai_code": "3101"
  },
  {
   "city": "长治",
@@ -1725,9 +1725,9 @@
   "gazetteer": "530600",
   "gdp": 2103.4,
   "nat_rank": 173,
-  "prov_rank": 18,
+  "prov_rank": 17,
   "inner_rank": 5,
-  "ai_code": "1805"
+  "ai_code": "1705"
  },
  {
   "city": "百色",
@@ -1741,13 +1741,13 @@
  },
  {
   "city": "大理州",
-  "province": "-",
+  "province": "云南",
   "gazetteer": "",
   "gdp": 2087.51,
   "nat_rank": 175,
-  "prov_rank": 29,
-  "inner_rank": 1,
-  "ai_code": "2901"
+  "prov_rank": 17,
+  "inner_rank": 6,
+  "ai_code": "1706"
  },
  {
   "city": "内江",
@@ -1775,9 +1775,9 @@
   "gazetteer": "532300",
   "gdp": 2040.17,
   "nat_rank": 178,
-  "prov_rank": 18,
-  "inner_rank": 6,
-  "ai_code": "1806"
+  "prov_rank": 17,
+  "inner_rank": 7,
+  "ai_code": "1707"
  },
  {
   "city": "咸宁",
@@ -1895,9 +1895,9 @@
   "gazetteer": "630100",
   "gdp": 1914.8,
   "nat_rank": 190,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 1,
-  "ai_code": "3001"
+  "ai_code": "2901"
  },
  {
   "city": "钦州",
@@ -1961,13 +1961,13 @@
  },
  {
   "city": "恩施州",
-  "province": "-",
+  "province": "湖北",
   "gazetteer": "",
   "gdp": 1741.97,
   "nat_rank": 197,
-  "prov_rank": 29,
-  "inner_rank": 2,
-  "ai_code": "2902"
+  "prov_rank": 7,
+  "inner_rank": 11,
+  "ai_code": "0711"
  },
  {
   "city": "通辽",
@@ -1981,13 +1981,13 @@
  },
  {
   "city": "巴州",
-  "province": "-",
+  "province": "新疆",
   "gazetteer": "",
   "gdp": 1723.53,
   "nat_rank": 199,
-  "prov_rank": 29,
-  "inner_rank": 3,
-  "ai_code": "2903"
+  "prov_rank": 23,
+  "inner_rank": 6,
+  "ai_code": "2306"
  },
  {
   "city": "铜仁",
@@ -2065,9 +2065,9 @@
   "gazetteer": "532600",
   "gdp": 1632.64,
   "nat_rank": 207,
-  "prov_rank": 18,
-  "inner_rank": 7,
-  "ai_code": "1807"
+  "prov_rank": 17,
+  "inner_rank": 8,
+  "ai_code": "1708"
  },
  {
   "city": "贵港",
@@ -2126,8 +2126,8 @@
   "gdp": 1502.81,
   "nat_rank": 213,
   "prov_rank": 7,
-  "inner_rank": 11,
-  "ai_code": "0711"
+  "inner_rank": 12,
+  "ai_code": "0712"
  },
  {
   "city": "黔东南",
@@ -2206,8 +2206,8 @@
   "gdp": 1416.02,
   "nat_rank": 221,
   "prov_rank": 7,
-  "inner_rank": 12,
-  "ai_code": "0712"
+  "inner_rank": 13,
+  "ai_code": "0713"
  },
  {
   "city": "铜陵",
@@ -2275,9 +2275,9 @@
   "gazetteer": "530500",
   "gdp": 1347.01,
   "nat_rank": 228,
-  "prov_rank": 18,
-  "inner_rank": 8,
-  "ai_code": "1808"
+  "prov_rank": 17,
+  "inner_rank": 9,
+  "ai_code": "1709"
  },
  {
   "city": "云浮",
@@ -2306,8 +2306,8 @@
   "gdp": 1303.96,
   "nat_rank": 231,
   "prov_rank": 23,
-  "inner_rank": 6,
-  "ai_code": "2306"
+  "inner_rank": 7,
+  "ai_code": "2307"
  },
  {
   "city": "朔州",
@@ -2375,9 +2375,9 @@
   "gazetteer": "530800",
   "gdp": 1252.4,
   "nat_rank": 238,
-  "prov_rank": 18,
-  "inner_rank": 9,
-  "ai_code": "1809"
+  "prov_rank": 17,
+  "inner_rank": 10,
+  "ai_code": "1710"
  },
  {
   "city": "庆阳",
@@ -2446,8 +2446,8 @@
   "gdp": 1190.77,
   "nat_rank": 245,
   "prov_rank": 7,
-  "inner_rank": 13,
-  "ai_code": "0713"
+  "inner_rank": 14,
+  "ai_code": "0714"
  },
  {
   "city": "安康",
@@ -2476,8 +2476,8 @@
   "gdp": 1162.95,
   "nat_rank": 248,
   "prov_rank": 23,
-  "inner_rank": 7,
-  "ai_code": "2307"
+  "inner_rank": 8,
+  "ai_code": "2308"
  },
  {
   "city": "朝阳",
@@ -2525,9 +2525,9 @@
   "gazetteer": "530900",
   "gdp": 1127.75,
   "nat_rank": 253,
-  "prov_rank": 18,
-  "inner_rank": 10,
-  "ai_code": "1810"
+  "prov_rank": 17,
+  "inner_rank": 11,
+  "ai_code": "1711"
  },
  {
   "city": "酒泉",
@@ -2555,9 +2555,9 @@
   "gazetteer": "540100",
   "gdp": 1090.99,
   "nat_rank": 256,
-  "prov_rank": 31,
+  "prov_rank": 30,
   "inner_rank": 1,
-  "ai_code": "3101"
+  "ai_code": "3001"
  },
  {
   "city": "延边",
@@ -2586,8 +2586,8 @@
   "gdp": 1050.47,
   "nat_rank": 259,
   "prov_rank": 23,
-  "inner_rank": 8,
-  "ai_code": "2308"
+  "inner_rank": 9,
+  "ai_code": "2309"
  },
  {
   "city": "来宾",
@@ -2626,8 +2626,8 @@
   "gdp": 1014.5,
   "nat_rank": 263,
   "prov_rank": 7,
-  "inner_rank": 14,
-  "ai_code": "0714"
+  "inner_rank": 15,
+  "ai_code": "0715"
  },
  {
   "city": "葫芦岛",
@@ -2705,9 +2705,9 @@
   "gazetteer": "532800",
   "gdp": 940.83,
   "nat_rank": 271,
-  "prov_rank": 18,
-  "inner_rank": 11,
-  "ai_code": "1811"
+  "prov_rank": 17,
+  "inner_rank": 12,
+  "ai_code": "1712"
  },
  {
   "city": "海西",
@@ -2715,9 +2715,9 @@
   "gazetteer": "632800",
   "gdp": 917.29,
   "nat_rank": 272,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 2,
-  "ai_code": "3002"
+  "ai_code": "2902"
  },
  {
   "city": "巴中",
@@ -2766,8 +2766,8 @@
   "gdp": 831.53,
   "nat_rank": 277,
   "prov_rank": 7,
-  "inner_rank": 15,
-  "ai_code": "0715"
+  "inner_rank": 16,
+  "ai_code": "0716"
  },
  {
   "city": "商洛",
@@ -2845,9 +2845,9 @@
   "gazetteer": "530700",
   "gdp": 744.27,
   "nat_rank": 285,
-  "prov_rank": 18,
-  "inner_rank": 12,
-  "ai_code": "1812"
+  "prov_rank": 17,
+  "inner_rank": 13,
+  "ai_code": "1713"
  },
  {
   "city": "黑河",
@@ -2896,8 +2896,8 @@
   "gdp": 668.1,
   "nat_rank": 290,
   "prov_rank": 23,
-  "inner_rank": 9,
-  "ai_code": "2309"
+  "inner_rank": 10,
+  "ai_code": "2310"
  },
  {
   "city": "张家界",
@@ -2935,9 +2935,9 @@
   "gazetteer": "533100",
   "gdp": 648.07,
   "nat_rank": 294,
-  "prov_rank": 18,
-  "inner_rank": 13,
-  "ai_code": "1813"
+  "prov_rank": 17,
+  "inner_rank": 14,
+  "ai_code": "1714"
  },
  {
   "city": "中卫",
@@ -2965,9 +2965,9 @@
   "gazetteer": "",
   "gdp": 615.8,
   "nat_rank": 297,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 3,
-  "ai_code": "3003"
+  "ai_code": "2903"
  },
  {
   "city": "甘孜",
@@ -3046,8 +3046,8 @@
   "gdp": 575.0,
   "nat_rank": 305,
   "prov_rank": 23,
-  "inner_rank": 10,
-  "ai_code": "2310"
+  "inner_rank": 11,
+  "ai_code": "2311"
  },
  {
   "city": "双鸭山",
@@ -3095,9 +3095,9 @@
   "gazetteer": "",
   "gdp": 509.87,
   "nat_rank": 310,
-  "prov_rank": 31,
+  "prov_rank": 30,
   "inner_rank": 2,
-  "ai_code": "3102"
+  "ai_code": "3002"
  },
  {
   "city": "固原",
@@ -3116,8 +3116,8 @@
   "gdp": 484.21,
   "nat_rank": 312,
   "prov_rank": 23,
-  "inner_rank": 11,
-  "ai_code": "2311"
+  "inner_rank": 12,
+  "ai_code": "2312"
  },
  {
   "city": "五家渠",
@@ -3126,8 +3126,8 @@
   "gdp": 452.18,
   "nat_rank": 313,
   "prov_rank": 23,
-  "inner_rank": 12,
-  "ai_code": "2312"
+  "inner_rank": 13,
+  "ai_code": "2313"
  },
  {
   "city": "昌都",
@@ -3135,9 +3135,9 @@
   "gazetteer": "540300",
   "gdp": 424.86,
   "nat_rank": 314,
-  "prov_rank": 31,
+  "prov_rank": 30,
   "inner_rank": 3,
-  "ai_code": "3103"
+  "ai_code": "3003"
  },
  {
   "city": "阿拉善盟",
@@ -3185,9 +3185,9 @@
   "gazetteer": "",
   "gdp": 331.8,
   "nat_rank": 319,
-  "prov_rank": 31,
+  "prov_rank": 30,
   "inner_rank": 4,
-  "ai_code": "3104"
+  "ai_code": "3004"
  },
  {
   "city": "迪庆",
@@ -3195,9 +3195,9 @@
   "gazetteer": "533400",
   "gdp": 316.65,
   "nat_rank": 320,
-  "prov_rank": 18,
-  "inner_rank": 14,
-  "ai_code": "1814"
+  "prov_rank": 17,
+  "inner_rank": 15,
+  "ai_code": "1715"
  },
  {
   "city": "林芝",
@@ -3205,9 +3205,9 @@
   "gazetteer": "",
   "gdp": 292.34,
   "nat_rank": 321,
-  "prov_rank": 31,
+  "prov_rank": 30,
   "inner_rank": 5,
-  "ai_code": "3105"
+  "ai_code": "3005"
  },
  {
   "city": "怒江",
@@ -3215,9 +3215,9 @@
   "gazetteer": "533300",
   "gdp": 288.98,
   "nat_rank": 322,
-  "prov_rank": 18,
-  "inner_rank": 15,
-  "ai_code": "1815"
+  "prov_rank": 17,
+  "inner_rank": 16,
+  "ai_code": "1716"
  },
  {
   "city": "甘南",
@@ -3236,8 +3236,8 @@
   "gdp": 272.24,
   "nat_rank": 324,
   "prov_rank": 23,
-  "inner_rank": 13,
-  "ai_code": "2313"
+  "inner_rank": 14,
+  "ai_code": "2314"
  },
  {
   "city": "那曲",
@@ -3245,9 +3245,9 @@
   "gazetteer": "",
   "gdp": 267.83,
   "nat_rank": 325,
-  "prov_rank": 31,
+  "prov_rank": 30,
   "inner_rank": 6,
-  "ai_code": "3106"
+  "ai_code": "3006"
  },
  {
   "city": "七台河",
@@ -3265,9 +3265,9 @@
   "gazetteer": "",
   "gdp": 246.26,
   "nat_rank": 327,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 4,
-  "ai_code": "3004"
+  "ai_code": "2904"
  },
  {
   "city": "铁门关",
@@ -3276,8 +3276,8 @@
   "gdp": 203.01,
   "nat_rank": 328,
   "prov_rank": 23,
-  "inner_rank": 14,
-  "ai_code": "2314"
+  "inner_rank": 15,
+  "ai_code": "2315"
  },
  {
   "city": "大兴安岭",
@@ -3295,9 +3295,9 @@
   "gazetteer": "632300",
   "gdp": 124.17,
   "nat_rank": 330,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 5,
-  "ai_code": "3005"
+  "ai_code": "2905"
  },
  {
   "city": "海北",
@@ -3305,9 +3305,9 @@
   "gazetteer": "632200",
   "gdp": 122.5,
   "nat_rank": 331,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 6,
-  "ai_code": "3006"
+  "ai_code": "2906"
  },
  {
   "city": "双河",
@@ -3316,8 +3316,8 @@
   "gdp": 108.18,
   "nat_rank": 332,
   "prov_rank": 23,
-  "inner_rank": 15,
-  "ai_code": "2315"
+  "inner_rank": 16,
+  "ai_code": "2316"
  },
  {
   "city": "玉树",
@@ -3325,9 +3325,9 @@
   "gazetteer": "632700",
   "gdp": 97.43,
   "nat_rank": 333,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 7,
-  "ai_code": "3007"
+  "ai_code": "2907"
  },
  {
   "city": "果洛",
@@ -3335,9 +3335,9 @@
   "gazetteer": "632600",
   "gdp": 73.15,
   "nat_rank": 334,
-  "prov_rank": 30,
+  "prov_rank": 29,
   "inner_rank": 8,
-  "ai_code": "3008"
+  "ai_code": "2908"
  },
  {
   "city": "神农架",
@@ -3346,8 +3346,8 @@
   "gdp": 52.28,
   "nat_rank": 335,
   "prov_rank": 7,
-  "inner_rank": 16,
-  "ai_code": "0716"
+  "inner_rank": 17,
+  "ai_code": "0717"
  },
  {
   "city": "长白山",
