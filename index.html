@@ -17,12 +17,19 @@
     --muted: #8fa3b8;
     --dim: #5d7085;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  html, body { max-width: 100%; overflow-x: hidden; }
+  img, canvas, video, iframe { max-width: 100%; height: auto; }
+  p, h1, h2, h3, .lede, .rule p, .pv p, .code, .stat .v, label, .sec-head p {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
   html { scroll-behavior: smooth; }
   body {
     background: var(--bg); color: var(--text);
     font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
     line-height: 1.7; -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   .wrap { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
 
@@ -96,6 +103,7 @@
   .stat .k { font-size: 12px; color: var(--dim); letter-spacing: 2px; margin-bottom: 6px; }
   .stat .v { font-size: 26px; font-weight: bold; color: var(--text); }
   .stat .v em { font-style: normal; color: var(--gold); }
+  .stat .v.fmt { font-size: 15px; font-family: Consolas, monospace; font-weight: normal; letter-spacing: .5px; }
   @media (max-width: 760px) {
     .stats .wrap { grid-template-columns: repeat(2, 1fr); }
     .stat:nth-child(3) { border-left: none; }
@@ -192,6 +200,44 @@
   footer .wrap { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
   footer a { color: var(--muted); text-decoration: none; }
   footer a:hover { color: var(--gold); }
+
+  /* ---------- 手机适配 ---------- */
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+    nav .wrap { height: 54px; gap: 14px; }
+    nav a { display: none; }
+    nav .count { font-size: 12px; }
+    header.hero { padding: 56px 0 48px; }
+    .eyebrow { font-size: 10px; letter-spacing: 2px; padding: 6px 12px; margin-bottom: 20px; }
+    h1 { font-size: 26px; line-height: 1.35; letter-spacing: 0; overflow-wrap: anywhere; }
+    .lede { font-size: 14px; margin-bottom: 26px; overflow-wrap: anywhere; }
+    .cta { gap: 10px; }
+    .btn { padding: 12px 24px; font-size: 14px; letter-spacing: 1px; }
+    section { padding: 52px 0; }
+    .sec-head { margin-bottom: 28px; }
+    .sec-head h2 { font-size: 24px; }
+    .sec-head p { font-size: 14px; }
+    .stats .wrap { grid-template-columns: 1fr 1fr; }
+    .stat { padding: 18px 16px; }
+    .stat .k { font-size: 10.5px; letter-spacing: 1px; }
+    .stat .v { font-size: 19px; }
+    .stat .v.fmt { font-size: 11px; letter-spacing: 0; overflow-wrap: anywhere; }
+    .rule { padding: 22px 20px; }
+    .registry { gap: 22px; }
+    .form-card { padding: 20px; }
+    #cardWrap { position: static; margin-top: 4px; }
+    .row { gap: 8px; }
+    .row select { font-size: 13px; padding: 10px 6px; }
+    .result .code { font-size: 14px; }
+    .privacy { gap: 12px; }
+    .pv { padding: 18px 18px; }
+    footer { padding: 36px 0 32px; font-size: 12px; }
+    footer .wrap { flex-direction: column; gap: 8px; }
+  }
+  @media (max-width: 380px) {
+    h1 { font-size: 26px; }
+    .stat .v { font-size: 17px; }
+  }
 </style>
 </head>
 <body>
@@ -240,7 +286,7 @@
     </div>
     <div class="stat">
       <div class="k">编号格式</div>
-      <div class="v" style="font-size:16px;font-family:Consolas,monospace;">城市+生日+性别+序号+ai</div>
+      <div class="v fmt">城市+生日+性别+序号+ai</div>
     </div>
   </div>
 </div>

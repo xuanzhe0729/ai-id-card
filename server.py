@@ -12,13 +12,17 @@ import json
 import os
 import re
 import threading
+import time
 import urllib.parse
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 COUNTER = os.path.join(BASE, 'codes.json')
 CITY_DATA = os.path.join(BASE, 'ai-city-codes.json')
+BACKUP_DIR = os.path.join(BASE, 'backups')
+SNAPSHOT_GAP = 3600  # 历史快照间隔（秒）
 LOCK = threading.Lock()
+_last_snapshot = [0.0]
 
 # 支持的命令行参数：--port 8737
 import sys
@@ -28,18 +32,49 @@ if '--port' in sys.argv:
 
 
 def load_json(path, default):
-    try:
-        with open(path, encoding='utf-8') as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return default
+    """读 JSON。主文件坏了会自动回退到备份。"""
+    for p in (path, path.replace('.json', '.backup.json')):
+        try:
+            with open(p, encoding='utf-8') as f:
+                return json.load(f)
+        except (OSError, ValueError):
+            continue
+    return default
 
 
 def save_json(path, data):
+    """原子写主文件 + 同步写备份。
+
+    编号一旦发出去就不能重号，所以这里必须双写：
+    - path：主文件（服务实际读的）
+    - path.backup.json：备份（主文件损坏时兜底）
+    """
+    text = json.dumps(data, ensure_ascii=False, indent=1)
     tmp = path + '.tmp'
     with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(data, f, ensure_ascii=False, indent=1)
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, path)
+
+    bak = path.replace('.json', '.backup.json')
+    with open(bak, 'w', encoding='utf-8') as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+
+    # 计数器额外留历史快照：每小时最多一份，防手误
+    if path == COUNTER:
+        now = time.time()
+        if now - _last_snapshot[0] >= SNAPSHOT_GAP:
+            try:
+                os.makedirs(BACKUP_DIR, exist_ok=True)
+                name = 'codes-%s.json' % time.strftime('%Y%m%d-%H%M%S')
+                with open(os.path.join(BACKUP_DIR, name), 'w', encoding='utf-8') as f:
+                    f.write(text)
+                _last_snapshot[0] = now
+            except OSError:
+                pass
 
 
 def load_cities():
