@@ -206,6 +206,28 @@
   }
   .empty { color: var(--dim); font-size: 14px; padding: 18px 0; }
 
+  /* ---------- 验号 ---------- */
+  .check-box { display: flex; gap: 12px; max-width: 760px; }
+  .check-box input {
+    flex: 1; padding: 13px 16px; background: #080d14; border: 1px solid var(--line);
+    border-radius: 6px; color: var(--text); font-size: 15px;
+    font-family: Consolas, monospace; outline: none; margin-bottom: 0;
+  }
+  .check-box input:focus { border-color: var(--gold); }
+  .check-box .go { width: auto; padding: 13px 30px; flex: none; }
+  .check-result {
+    margin-top: 20px; padding: 20px 22px; border-radius: 8px;
+    border: 1px solid var(--line); display: none; font-size: 14px;
+  }
+  .check-result.show { display: block; }
+  .check-result.ok { border-color: rgba(224,184,74,.5); background: rgba(224,184,74,.05); }
+  .check-result.bad { border-color: rgba(200,80,80,.45); background: rgba(200,80,80,.05); }
+  .check-result .head { font-size: 16px; font-weight: bold; margin-bottom: 8px; }
+  .check-result.ok .head { color: var(--gold); }
+  .check-result.bad .head { color: #d97777; }
+  .check-result .meta { color: var(--muted); line-height: 1.8; }
+  .check-result code { color: var(--gold); font-family: Consolas, monospace; }
+
   /* ---------- 隐私 ---------- */
   .privacy { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }  @media (max-width: 800px) { .privacy { grid-template-columns: 1fr; } }
   .pv {
@@ -401,6 +423,21 @@
     <div class="prov-list" id="provList">
       <div class="empty">还没有人登记。第一个位置空着。</div>
     </div>
+  </div>
+</section>
+
+<section id="check">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">04 / VERIFY</div>
+      <h2>验号</h2>
+      <p>贴一个编号过来。我们只验证它在不在已发范围内——因为不存每个号码，所以叫「验规则」，不叫「查真伪」。</p>
+    </div>
+    <div class="check-box">
+      <input id="checkInput" type="text" placeholder="粘贴编号，例如 06022026102603000001ai" maxlength="24">
+      <button class="go" id="checkBtn">验证</button>
+    </div>
+    <div id="checkResult" class="check-result"></div>
   </div>
 </section>
 
@@ -606,6 +643,37 @@ $('save').addEventListener('click', () => {
   a.download = (CURRENT ? CURRENT.code : 'ai-id') + '.png';
   a.href = $('card').toDataURL('image/png');
   a.click();
+});
+
+/* ---------- 验号 ---------- */
+$('checkBtn').addEventListener('click', async () => {
+  const code = $('checkInput').value.trim();
+  const box = $('checkResult');
+  if (!code) { box.className = 'check-result'; box.innerHTML = ''; return; }
+  box.className = 'check-result show';
+  box.innerHTML = '<div class="meta">验证中…</div>';
+  try {
+    const r = await fetch(API + '/api/check?code=' + encodeURIComponent(code));
+    const d = await r.json();
+    if (!d.ok) {
+      box.className = 'check-result show bad';
+      box.innerHTML = '<div class="head">✕ 不通过</div><div class="meta">' + d.msg + '</div>';
+      return;
+    }
+    box.className = 'check-result show ' + (d.valid ? 'ok' : 'bad');
+    const head = d.valid ? '✓ 在已发范围内' : '✕ 序号超出范围';
+    box.innerHTML = ''
+      + '<div class="head">' + head + '</div>'
+      + '<div class="meta">'
+      + '籍贯：<code>' + d.province + ' · ' + d.city + '</code><br>'
+      + '生日：<code>' + d.birthday + '</code>　性别：<code>' + d.gender + '</code><br>'
+      + '序号：<code>' + d.serial + '</code> / 该城市已发到 <code>' + d.issued + '</code><br>'
+      + d.msg
+      + '</div>';
+  } catch (e) {
+    box.className = 'check-result show bad';
+    box.innerHTML = '<div class="head">✕ 连不上</div><div class="meta">静态托管模式下没有验号接口。</div>';
+  }
 });
 
 function drawCard(d) {

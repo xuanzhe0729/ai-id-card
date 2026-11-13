@@ -96,6 +96,42 @@ def next_no(city):
         return n
 
 
+def check_code(code):
+    """验号：只靠计数器就能挡住大部分乱编的号。
+
+    逻辑：编号里的序号如果超过该城市「已发到」的数字，必然是编的。
+    在已发范围内，只能说「可能为真」——因为我们不存每个号码。
+    """
+    m = re.match(r'^([0-9a-d]{4})(\d{8})(\d{2})(\d{6})ai$', code)
+    if not m:
+        return {'ok': False, 'reason': 'format', 'msg': '格式不对：应为 城市码4+生日8+性别2+序号6+ai'}
+    city_code, birthday, gender, serial = m.groups()
+    if gender not in ('01', '02', '03'):
+        return {'ok': False, 'reason': 'gender', 'msg': '性别位只能是 01 / 02 / 03'}
+
+    cities = load_cities()
+    city = next((k for k, v in cities.items() if v['code'] == city_code), None)
+    if not city:
+        return {'ok': False, 'reason': 'city', 'msg': '城市码 ' + city_code + ' 不在 340 城编码表里'}
+
+    counts = load_json(COUNTER, {})
+    issued = int(counts.get(city, 0))
+    n = int(serial)
+    in_range = 1 <= n <= issued
+    return {
+        'ok': True,
+        'valid': in_range,
+        'city': city,
+        'province': cities[city]['province'],
+        'birthday': birthday,
+        'gender': gender,
+        'serial': n,
+        'issued': issued,
+        'msg': ('在已发范围（该城市已发到 %d 号）' % issued) if in_range
+               else ('序号超出已发范围（该城市只发到 %d 号）' % issued),
+    }
+
+
 class Handler(BaseHTTPRequestHandler):
     def _send(self, code, body, ctype='application/json; charset=utf-8'):
         data = body.encode('utf-8') if isinstance(body, str) else body
@@ -127,6 +163,10 @@ class Handler(BaseHTTPRequestHandler):
                 'total': total,
                 'cities': counts,
             }, ensure_ascii=False))
+        if path == '/api/check':
+            q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+            code = (q.get('code', [''])[0] or '').strip().lower()
+            return self._send(200, json.dumps(check_code(code), ensure_ascii=False))
         return self._send(404, '{"error":"not found"}')
 
     def do_POST(self):
