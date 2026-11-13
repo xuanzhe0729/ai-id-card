@@ -9,3 +9,6 @@ __pycache__/
 # 系统
 .DS_Store
 Thumbs.db
+
+# 备份快照（运行时生成）
+backups/
