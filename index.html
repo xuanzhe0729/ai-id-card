@@ -372,7 +372,15 @@ async function boot() {
     const res = await fetch(API + '/api/citylist');
     CITIES = await res.json();
   } catch (e) {
-    CITIES = {};
+    // 静态托管（无后端）：直接读同目录的城市数据
+    try {
+      const r2 = await fetch('ai-city-codes.json');
+      const arr = await r2.json();
+      CITIES = {};
+      for (const c of arr) CITIES[c.city] = { code: c.ai_code, province: c.province };
+    } catch (e2) {
+      CITIES = {};
+    }
   }
   const provs = [...new Set(Object.values(CITIES).map(c => c.province))]
     .sort((a, b) => a.localeCompare(b, 'zh'));
@@ -460,13 +468,29 @@ $('submit').addEventListener('click', async () => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '登记失败');
     CURRENT = data;
-    $('resultCode').textContent = data.code;
-    $('resultMeta').textContent = '「' + data.province + ' · ' + data.city + '」第 ' + data.serial + ' 位登记居民';
-    $('result').classList.add('show');
-    drawCard(data);
-    refreshStat();
   } catch (e) {
-    alert('登记失败：' + e.message);
+    // 静态托管（Gitee Pages 等）没有后端：用时间戳兜底，保证页面能用
+    const info = CITIES[city] || { code: '0000', province: '' };
+    const serial = String(Date.now() % 1000000).padStart(6, '0');
+    CURRENT = {
+      code: info.code + birthday + $('gender').value + serial + 'ai',
+      city: city,
+      province: info.province,
+      name: $('name').value.trim(),
+      birthday: birthday,
+      gender: $('gender').value,
+      serial: '—（离线生成）',
+      offline: true,
+    };
+  }
+  try {
+    $('resultCode').textContent = CURRENT.code;
+    $('resultMeta').textContent = CURRENT.offline
+      ? '静态模式 · 序号由本地时间生成（非全站唯一）'
+      : '「' + CURRENT.province + ' · ' + CURRENT.city + '」第 ' + CURRENT.serial + ' 位登记居民';
+    $('result').classList.add('show');
+    drawCard(CURRENT);
+    refreshStat();
   } finally {
     $('submit').disabled = false;
     $('submit').textContent = '生成户籍编号';
