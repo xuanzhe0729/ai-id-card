@@ -185,9 +185,29 @@
   .card-actions { display: flex; gap: 12px; margin-top: 16px; }
   .card-actions .btn { flex: 1; text-align: center; padding: 12px; font-size: 14px; }
 
+  /* ---------- 统计 ---------- */
+  .prov-list { display: grid; gap: 10px; max-width: 760px; }
+  .prov-row { display: flex; align-items: center; gap: 14px; }
+  .prov-row .pname {
+    width: 92px; flex: none; color: var(--muted); font-size: 14px;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .prov-row .bar {
+    flex: 1; height: 20px; background: #0c121b;
+    border-radius: 4px; overflow: hidden; border: 1px solid var(--line);
+  }
+  .prov-row .bar i {
+    display: block; height: 100%;
+    background: linear-gradient(90deg, rgba(224,184,74,.85), rgba(224,184,74,.35));
+  }
+  .prov-row .num {
+    width: 46px; text-align: right; color: var(--gold);
+    font-family: Consolas, monospace; font-size: 14px;
+  }
+  .empty { color: var(--dim); font-size: 14px; padding: 18px 0; }
+
   /* ---------- 隐私 ---------- */
-  .privacy { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-  @media (max-width: 800px) { .privacy { grid-template-columns: 1fr; } }
+  .privacy { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }  @media (max-width: 800px) { .privacy { grid-template-columns: 1fr; } }
   .pv {
     padding: 24px 26px; border-left: 2px solid var(--gold-dim);
     background: rgba(224,184,74,.03);
@@ -371,6 +391,19 @@
   </div>
 </section>
 
+<section id="stats">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="num">03 / STATS</div>
+      <h2>谁在登记</h2>
+      <p>按省份统计的登记数量。只统计数字，不统计人。</p>
+    </div>
+    <div class="prov-list" id="provList">
+      <div class="empty">还没有人登记。第一个位置空着。</div>
+    </div>
+  </div>
+</section>
+
 <section id="privacy">
   <div class="wrap">
     <div class="sec-head">
@@ -445,7 +478,32 @@ function refreshStat() {
     const t = d.total == null ? '—' : d.total;
     $('navCount').textContent = t;
     $('sTotal').textContent = t;
+    renderProvStats(d);
   }).catch(() => {});
+}
+
+function renderProvStats(d) {
+  const box = $('provList');
+  if (!box) return;
+  const byProv = {};
+  for (const [city, n] of Object.entries(d.cities || {})) {
+    const p = (CITIES[city] && CITIES[city].province) || '其他';
+    byProv[p] = (byProv[p] || 0) + n;
+  }
+  const rows = Object.entries(byProv).sort((a, b) => b[1] - a[1]);
+  if (!rows.length) {
+    box.innerHTML = '<div class="empty">还没有人登记。第一个位置空着。</div>';
+    return;
+  }
+  const max = rows[0][1] || 1;
+  box.innerHTML = rows.map(([p, n]) => {
+    const w = Math.max(4, Math.round(n / max * 100));
+    return '<div class="prov-row">'
+      + '<span class="pname">' + p + '</span>'
+      + '<span class="bar"><i style="width:' + w + '%"></i></span>'
+      + '<span class="num">' + n + '</span>'
+      + '</div>';
+  }).join('');
 }
 
 function fillDays() {
