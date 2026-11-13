@@ -24,6 +24,29 @@ SNAPSHOT_GAP = 3600  # 历史快照间隔（秒）
 LOCK = threading.Lock()
 _last_snapshot = [0.0]
 
+# 限流：每个 IP 在 WINDOW 秒内最多 RATE_LIMIT 次领号
+RATE_LIMIT = 5
+RATE_WINDOW = 60
+RATE = {}
+RATE_LOCK = threading.Lock()
+
+
+def allow_rate(ip):
+    """滑动窗口限流。返回 (是否允许, 该窗口已用次数)"""
+    now = time.time()
+    with RATE_LOCK:
+        ts = [t for t in RATE.get(ip, []) if now - t < RATE_WINDOW]
+        if len(ts) >= RATE_LIMIT:
+            RATE[ip] = ts
+            return False, len(ts)
+        ts.append(now)
+        RATE[ip] = ts
+        # 简单清理，避免字典无限涨
+        if len(RATE) > 5000:
+            for k in list(RATE)[:2500]:
+                RATE.pop(k, None)
+        return True, len(ts)
+
 # 支持的命令行参数：--port 8737
 import sys
 PORT = 8737
@@ -183,6 +206,14 @@ class Handler(BaseHTTPRequestHandler):
         name = str(body.get('name', '')).strip()[:20]
         birthday = re.sub(r'\D', '', str(body.get('birthday', '')))[:8]
         gender = str(body.get('gender', '01'))
+
+        ip = self.client_address[0]
+        ok, used = allow_rate(ip)
+        if not ok:
+            return self._send(429, json.dumps({
+                'error': '登记太频繁（每分钟最多 %d 次），请稍后再试' % RATE_LIMIT,
+                'retryAfter': RATE_WINDOW,
+            }, ensure_ascii=False))
 
         cities = load_cities()
         if city not in cities:
