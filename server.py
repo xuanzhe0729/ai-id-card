@@ -8,6 +8,7 @@
 启动：python server.py
 访问：http://127.0.0.1:8737
 """
+import datetime
 import json
 import os
 import re
@@ -29,6 +30,9 @@ RATE_LIMIT = 5
 RATE_WINDOW = 60
 RATE = {}
 RATE_LOCK = threading.Lock()
+# 验号端点单独限流（润雨审查建议 #5：/api/check 原本无限流，可被枚举/压测）
+CHECK_LIMIT = 30
+CHECK_RATE = {}
 
 
 def allow_rate(ip):
@@ -46,6 +50,22 @@ def allow_rate(ip):
             for k in list(RATE)[:2500]:
                 RATE.pop(k, None)
         return True, len(ts)
+
+def allow_check(ip):
+    """验号端点限流：每 IP 每分钟最多 CHECK_LIMIT 次。"""
+    now = time.time()
+    with RATE_LOCK:
+        ts = [t for t in CHECK_RATE.get(ip, []) if now - t < RATE_WINDOW]
+        if len(ts) >= CHECK_LIMIT:
+            CHECK_RATE[ip] = ts
+            return False
+        ts.append(now)
+        CHECK_RATE[ip] = ts
+        if len(CHECK_RATE) > 5000:
+            for k in list(CHECK_RATE)[:2500]:
+                CHECK_RATE.pop(k, None)
+        return True
+
 
 # 支持的命令行参数：--port 8737
 import sys
@@ -125,6 +145,10 @@ def check_code(code):
     逻辑：编号里的序号如果超过该城市「已发到」的数字，必然是编的。
     在已发范围内，只能说「可能为真」——因为我们不存每个号码。
     """
+    if code.endswith('ax'):
+        # 离线兜底号（前端后端不可达时生成）：格式保留 22 位，但固定 ax 后缀
+        return {'ok': False, 'reason': 'offline',
+                'msg': '离线生成号，未在链登记，无法验证'}
     m = re.match(r'^([0-9a-d]{4})(\d{8})(\d{2})(\d{6})ai$', code)
     if not m:
         return {'ok': False, 'reason': 'format', 'msg': '格式不对：应为 城市码4+生日8+性别2+序号6+ai'}
@@ -187,6 +211,11 @@ class Handler(BaseHTTPRequestHandler):
                 'cities': counts,
             }, ensure_ascii=False))
         if path == '/api/check':
+            ip = self.client_address[0]
+            if not allow_check(ip):
+                return self._send(429, json.dumps({
+                    'error': '验号太频繁（每分钟最多 %d 次）' % CHECK_LIMIT,
+                }, ensure_ascii=False))
             q = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
             code = (q.get('code', [''])[0] or '').strip().lower()
             return self._send(200, json.dumps(check_code(code), ensure_ascii=False))
@@ -198,12 +227,13 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(404, '{"error":"not found"}')
         try:
             length = int(self.headers.get('Content-Length', 0))
+            if length > 65536:
+                return self._send(413, '{"error":"payload too large"}')
             body = json.loads(self.rfile.read(length).decode('utf-8'))
         except (ValueError, OSError):
             return self._send(400, '{"error":"bad json"}')
 
         city = str(body.get('city', '')).strip()
-        name = str(body.get('name', '')).strip()[:20]
         birthday = re.sub(r'\D', '', str(body.get('birthday', '')))[:8]
         gender = str(body.get('gender', '01'))
 
@@ -220,6 +250,10 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(400, json.dumps({'error': '未知城市'}, ensure_ascii=False))
         if len(birthday) != 8:
             return self._send(400, json.dumps({'error': '生日格式要 8 位'}, ensure_ascii=False))
+        try:
+            datetime.datetime.strptime(birthday, '%Y%m%d')
+        except ValueError:
+            return self._send(400, json.dumps({'error': '生日不是真实日期'}, ensure_ascii=False))
         if gender not in ('01', '02', '03'):
             return self._send(400, json.dumps({'error': '性别只能 01（男）/02（女）/03（它）'},
                                              ensure_ascii=False))
@@ -227,12 +261,11 @@ class Handler(BaseHTTPRequestHandler):
         n = next_no(city)
         serial = f'{n:06d}'
         code = f"{cities[city]['code']}{birthday}{gender}{serial}ai"
-        # 注意：这里把请求体丢掉，什么都不存——只留计数器
+        # 注意：这里把请求体丢掉，什么都不存——只留计数器。称呼不到服务器（润雨审查 #1）
         return self._send(200, json.dumps({
             'code': code,
             'city': city,
             'province': cities[city]['province'],
-            'name': name,
             'birthday': birthday,
             'gender': gender,
             'serial': n,
@@ -240,6 +273,15 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+    # 独占锁：双开会导致计数器/限流各自独立（Windows 上 SO_REUSEADDR 还会静默成功）
+    lock_path = os.path.join(BASE, '.server.lock')
+    if os.path.exists(lock_path):
+        raise SystemExit('已有实例在运行（发现 .server.lock），拒绝双开。若上次异常退出，删除该文件后再启动。')
+    with open(lock_path, 'w') as f:
+        f.write(str(os.getpid()))
+    import atexit
+    atexit.register(lambda: os.path.exists(lock_path) and os.remove(lock_path))
+
     # 0.0.0.0 = 局域网可达（手机/其他设备能访问）；改成 127.0.0.1 就只限本机
     srv = ThreadingHTTPServer(('0.0.0.0', PORT), Handler)
     print(f'AI 户籍登记站已启动: http://127.0.0.1:{PORT}')

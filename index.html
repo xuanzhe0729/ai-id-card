@@ -256,8 +256,8 @@
   /* ---------- 手机适配 ---------- */
   @media (max-width: 640px) {
     .wrap { padding: 0 18px; }
-    nav .wrap { height: 54px; gap: 14px; }
-    nav a { display: none; }
+    nav .wrap { height: 54px; gap: 14px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    nav a { display: inline-block; font-size: 12px; white-space: nowrap; }
     nav .count { font-size: 12px; }
     header.hero { padding: 56px 0 48px; }
     .eyebrow { font-size: 10px; letter-spacing: 2px; padding: 6px 12px; margin-bottom: 20px; }
@@ -464,7 +464,7 @@
     <div class="privacy">
       <div class="pv">
         <h3>名字和生日不上传</h3>
-        <p>你填的称呼只在浏览器里用来画证，一次都不发给服务器。生日会进入编号，但编号本身不是个人信息。</p>
+        <p>你填的称呼只在浏览器里用来画证，不发给服务器（请求里不包含称呼）。生日会进入编号，但编号本身不是个人信息。</p>
       </div>
       <div class="pv">
         <h3>只存一个计数器</h3>
@@ -627,17 +627,19 @@ $('submit').addEventListener('click', async () => {
     const res = await fetch(API + '/api/register', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ city, name: $('name').value.trim(), birthday, gender: $('gender').value }),
+      body: JSON.stringify({ city, birthday, gender: $('gender').value }),
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || '登记失败');
+    data.name = $('name').value.trim();  // 称呼本地画证用，不经过服务器
     CURRENT = data;
   } catch (e) {
     // 静态托管（Gitee Pages 等）没有后端：用时间戳兜底，保证页面能用
     const info = CITIES[city] || { code: '0000', province: '' };
-    const serial = String(Date.now() % 1000000).padStart(6, '0');
+    // 离线号：序号段固定 9 开头（保留 900000-999999 为离线区），后缀 ax——与真号（ai 结尾）一眼分家
+    const serial = '9' + String(Date.now() % 100000).padStart(5, '0');
     CURRENT = {
-      code: info.code + birthday + $('gender').value + serial + 'ai',
+      code: info.code + birthday + $('gender').value + serial + 'ax',
       city: city,
       province: info.province,
       name: $('name').value.trim(),
@@ -650,7 +652,7 @@ $('submit').addEventListener('click', async () => {
   try {
     $('resultCode').textContent = CURRENT.code;
     $('resultMeta').textContent = CURRENT.offline
-      ? '静态模式 · 序号由本地时间生成（非全站唯一）'
+      ? '静态模式 · 离线生成号（ax 结尾）· 未在链登记，无法验证'
       : '「' + CURRENT.province + ' · ' + CURRENT.city + '」第 ' + CURRENT.serial + ' 位登记居民';
     $('result').classList.add('show');
     drawCard(CURRENT);
@@ -803,6 +805,9 @@ function drawCard(d) {
 
   g.fillStyle = 'rgba(143,163,184,.5)'; g.font = '13px "Microsoft YaHei", sans-serif';
   g.fillText('本证由 AI 户籍登记站签发 · 编号唯一 · 数据基线 2025', 60, H - 52);
+  g.font = '12px "Microsoft YaHei", sans-serif';
+  g.fillStyle = 'rgba(159,176,192,.75)';
+  g.fillText('虚拟编号 · 不具法律效力 · 非真实居民身份证', 60, H - 30);
 
   g.beginPath(); g.arc(W - 150, 250, 86, 0, Math.PI * 2);
   g.strokeStyle = 'rgba(224,184,74,.3)'; g.lineWidth = 2; g.stroke();
